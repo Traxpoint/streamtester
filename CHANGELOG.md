@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 – 2026-12-26
+
+- **Stufe 2 (Volltest):** 983 Dateien. 812 mit Sollwerten für Auflösung, Bittiefe, Abtastrate, Kanäle und Variante (HDR10+, Dolby Vision, Atmos …), 171 fehlerhafte, verschlüsselte oder seltene Dateien als Robustheitstest.
+- Neues Ergebnis „Unvollständig“: Grundformat stimmt, verlangte Angaben fehlen.
+- Abstürze in Nebenthreads des Prüflings werden erkannt.
+- Der StreamAnalyzer im Image nutzt FFmpeg 9.1 (vorher 6.1).
+- SpeedHQ wird mit einem Testbild in AVI geprüft; Rohdaten sind am Inhalt nicht erkennbar.
+
 ## 0.1.0 – 2026-12-26
 
 Erste Version: Schnelltest mit 70 Testfällen, Weboberfläche, CSV, Kommandozeile, Docker-Image für den Align Controller.

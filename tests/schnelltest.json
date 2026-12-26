@@ -487,19 +487,19 @@
   "bereiche": [
    "proav"
   ],
-  "titel": "SpeedHQ (NDI-Codec), Rohdaten",
-  "datei": "01_Video/SpeedHQ_NDI-Codec/progressive.shq2",
+  "titel": "SpeedHQ (NDI-Codec) in AVI",
+  "datei": "01_Video/SpeedHQ_NDI-Codec/speedhq_testbild_422.avi",
   "video": [
    "speedhq"
   ],
   "audio": [],
-  "mitgeliefert": false,
-  "herkunft": "inoffiziell",
-  "quelle": "FFmpeg FATE-Suite",
-  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
-  "url": "https://fate-suite.ffmpeg.org/speedhq/progressive.shq2",
-  "sha256": "6959cb7c34280aa198bcacd9193ba1f14b765b6cc81f53d4e57cc0c065825887",
-  "groesse": 8381
+  "mitgeliefert": true,
+  "herkunft": "selbst erzeugt",
+  "quelle": "StreamTest",
+  "lizenz": "CC0 1.0 (Testbild, mit FFmpeg erzeugt)",
+  "url": "https://github.com/Traxpoint/streamtest/blob/main/testdaten/01_Video/SpeedHQ_NDI-Codec/speedhq_testbild_422.avi",
+  "sha256": "dc0381bb89c32297ee6c2af8a514d3179999597e358d74c5fed8c87d0b51d393",
+  "groesse": 327230
  },
  {
   "id": "prores",
@@ -983,9 +983,10 @@
   "video": [],
   "audio": [
    "iamf",
+   "pcms16le",
    "opus",
-   "aaclc",
    "aac",
+   "aaclc",
    "flac"
   ],
   "mitgeliefert": true,
@@ -1006,8 +1007,10 @@
   "video": [],
   "audio": [
    "iamf",
+   "pcms16le",
    "opus",
    "aac",
+   "aaclc",
    "flac"
   ],
   "mitgeliefert": true,

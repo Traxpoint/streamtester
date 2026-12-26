@@ -1,7 +1,8 @@
 //! StreamTest – Schnelltest für den StreamAnalyzer (GPL-3.0-or-later).
 //!
-//! Prüft mit einer Datei je Standard, ob der StreamAnalyzer das Format erkennt und ob dabei
-//! etwas abstürzt oder hängt. Aufbau nach AV Pilot und StreamAnalyzer.
+//! Stufe 1 prüft mit einer Datei je Standard, ob der StreamAnalyzer das Format erkennt und ob
+//! dabei etwas abstürzt oder hängt. Stufe 2 vergleicht Auflösung, Bittiefe, Abtastrate, Kanäle
+//! und Varianten mit Sollwerten und prüft fehlerhafte Dateien. Aufbau nach AV Pilot und StreamAnalyzer.
 
 mod apphub;
 mod auth;
@@ -101,8 +102,11 @@ enum Cmd {
         #[command(flatten)]
         common: Common,
     },
-    /// Schnelltest einmal ausführen (für CI). Exit 1 bei Absturz oder Zeitüberschreitung
+    /// Test einmal ausführen (für CI). Exit 1 bei Absturz oder Zeitüberschreitung
     Run {
+        /// 1 = Schnelltest, 2 = Volltest mit Sollwerten und fehlerhaften Dateien
+        #[arg(long, default_value_t = 1, value_parser = clap::value_parser!(u8).range(1..=2))]
+        stufe: u8,
         #[arg(long)]
         json: bool,
         /// auch nicht erkannte Formate, Abweichungen und fehlende Dateien als Fehler werten
@@ -148,19 +152,20 @@ async fn main() -> Result<()> {
             .await
         }
         Cmd::Run {
+            stufe,
             json,
             strict,
             common,
         } => {
             let (runner, _) = common.runner();
-            let run = runner.run_once().await;
+            let run = runner.run_once(stufe).await;
             if json {
                 println!("{}", serde_json::to_string_pretty(&run)?);
             } else {
                 println!("Prüfling: {}", run.pruefling);
                 for r in &run.ergebnisse {
                     let title = runner
-                        .cases
+                        .cases(stufe)
                         .iter()
                         .find(|c| c.id == r.id)
                         .map_or("", |c| c.titel.as_str());

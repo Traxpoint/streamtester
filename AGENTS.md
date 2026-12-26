@@ -9,7 +9,9 @@ Schwesterprojekt von AV Pilot und StreamAnalyzer; deren Regeln gelten weiter.
 - Adressen im Frontend immer relativ (Pfad-Präfix auf dem Align Controller). Texte in `static/i18n.js` immer Deutsch und Englisch.
 
 ## Aufbau
-- `runner.rs` Testkatalog, Prozessstart, Bewertung (`judge`), Läufe (`DATA_DIR/laeufe`, letzte 50), CSV.
+- `tests/volltest.json` nie von Hand ändern: `scripts/sollwerte.py` erzeugt ihn. Sollwerte nie allein aus FFmpeg ableiten, wenn MediaInfo etwas anderes sagt (FFmpeg meldet MPEG-H in TS als MP3).
+- FFmpeg-Version: `FFMPEG_VERSION` und `FFMPEG_COMMIT` im Dockerfile, danach Sollwerte neu erzeugen.
+- `runner.rs` Testkataloge, Prozessstart, Bewertung (`judge`), Läufe (`DATA_DIR/laeufe`, letzte 50), CSV.
 - `server.rs` axum: Anmeldung, `/api/tests`, `/api/runs`, `/health`; CSP ohne Inline-Code; Herkunftsprüfung bei POST.
 - `apphub.rs` Pfad-Präfix, `APP_ID`, `align-app.json` (aus AV Pilot verschlankt).
 - `auth.rs`, `fsutil.rs`, `sync.rs`, `tls.rs`, `health.rs` aus StreamAnalyzer übernommen; Korrekturen dort und hier nachziehen.
@@ -19,4 +21,4 @@ Schwesterprojekt von AV Pilot und StreamAnalyzer; deren Regeln gelten weiter.
 Eintrag in `tests/schnelltest.json`; Codec-Namen klein und ohne Sonderzeichen, wie `stream-analyzer probe` sie ausgibt. Den Sollwert aus der Datei ermitteln (z. B. ffprobe), nicht aus dem Dateinamen. Bei `mitgeliefert: true` Datei nach `testdaten/` und Lizenz in `LIZENZEN-TESTDATEN.md`.
 
 ## Offen
-- Weitere Stufen: vollständiger Sollwertvergleich (Auflösung, Bittiefe, Kanäle), Negativtests, Netzwerkmitschnitte.
+- Netzwerkmitschnitte (ST 2110, SRT, RIST) als Stufe 3; dafür müsste der StreamAnalyzer PCAP lesen oder die Mitschnitte müssten abgespielt werden.

@@ -33,16 +33,21 @@ jobs:
       - run: for f in static/*.js; do node --check "$f"; done
 
   container:
-    name: Container bauen, Schnelltest ausführen
+    name: Container bauen, Tests ausführen
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash # mit pipefail
     steps:
       - uses: actions/checkout@v4
       # eigener Klon: actions/checkout kann keine SHA-256-Repositorys auschecken
       - name: StreamAnalyzer holen (Prüfling)
         run: git clone --depth 1 https://github.com/Traxpoint/streamanalyzer ../streamanalyzer
       - run: docker build --build-context streamanalyzer=../streamanalyzer -t streamtest:ci .
-      - name: Schnelltest mit den mitgelieferten Dateien (Fehler nur bei Absturz oder Zeitüberschreitung)
-        run: docker run --rm streamtest:ci run
+      - name: Beide Stufen mit den mitgelieferten Dateien (Fehler nur bei Absturz oder Zeitüberschreitung)
+        run: |
+          docker run --rm streamtest:ci run
+          docker run --rm streamtest:ci run --stufe 2 | grep -v ^uebersprungen
       - name: Probestart wie auf dem Align Controller
         run: |
           docker run -d --name st --read-only --cap-drop ALL --security-opt no-new-privileges \

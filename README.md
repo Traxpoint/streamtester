@@ -1,22 +1,27 @@
 # StreamTest
 
-Schnelltest für den [StreamAnalyzer](https://github.com/Traxpoint/streamanalyzer): prüft mit **einer Datei je Standard**, ob das Format erkannt wird und ob dabei etwas abstürzt oder hängt. 70 Testfälle für Broadcast, ProAV, Überwachung und Streaming. Rust, GPL-3.0-or-later, Aufbau nach AV Pilot.
+Testet den [StreamAnalyzer](https://github.com/Traxpoint/streamanalyzer) in zwei Stufen, mit Weboberfläche oder auf der Kommandozeile:
 
-![Ergebnis eines Schnelltests](docs/schnelltest.png)
+* **Stufe 1, Schnelltest:** 70 Dateien, eine je Standard für Broadcast, ProAV, Überwachung und Streaming. Wird das Format erkannt, stürzt etwas ab oder hängt es?
+* **Stufe 2, Volltest:** 983 Dateien. Stimmen Auflösung, Bittiefe, Abtastrate, Kanäle und Variante (z. B. HDR10+, Dolby Atmos)? Übersteht er fehlerhafte Dateien?
+
+ Rust, GPL-3.0-or-later, Aufbau nach AV Pilot.
+
+![Ergebnis eines Volltests](docs/volltest.png)
 
 ## Starten
 
 Zuerst bauen (siehe [Bauen](#bauen)), dann:
 
 ```bash
-docker load -i dist/streamtest-0.1.0.app
+docker load -i dist/streamtest-0.2.0.app
 docker run -d --name streamtest -p 8080:8080 -v streamtest-data:/data \
-  -v "$HOME/Downloads/AV-Testdateien:/testdaten:ro" streamtest:0.1.0
+  -v "$HOME/Downloads/AV-Testdateien:/testdaten:ro" streamtest:0.2.0
 ```
 
-`https://localhost:8080` öffnen (selbstsigniertes Zertifikat), mit `admin` / `password` anmelden und ein eigenes Passwort setzen. Dann **Schnelltest starten**.
+`https://localhost:8080` öffnen (selbstsigniertes Zertifikat), mit `admin` / `password` anmelden und ein eigenes Passwort setzen. Dann Stufe wählen und **Test starten**.
 
-46 Testdateien sind im Image enthalten. Die übrigen 24 (z. B. ProRes, DNxHD, JPEG 2000, MPEG-H) dürfen nicht ohne Weiteres weitergegeben werden und kommen aus der eingebundenen Sammlung; ohne sie werden diese Fälle übersprungen. Der Container läuft als Benutzer 10001 und braucht Leserecht. Werden Fälle trotz Einbindung übersprungen: `chmod -R a+rX ~/Downloads/AV-Testdateien`.
+47 Testdateien des Schnelltests sind im Image enthalten. Alle anderen (z. B. ProRes, DNxHD, JPEG 2000, MPEG-H, die ISO-Konformitätsdateien) dürfen nicht ohne Weiteres weitergegeben werden und kommen aus der eingebundenen Sammlung; ohne sie werden diese Fälle übersprungen. Der Container läuft als Benutzer 10001 und braucht Leserecht. Werden Fälle trotz Einbindung übersprungen oder als nicht lesbar gemeldet: `chmod -R a+rX ~/Downloads/AV-Testdateien`.
 
 ## Ergebnisse
 
@@ -24,18 +29,27 @@ docker run -d --name streamtest -p 8080:8080 -v streamtest-data:/data \
 |---|---|
 | Bestanden | Codec wie erwartet erkannt |
 | Abweichung | Datei gelesen, aber Codec unbekannt oder ein anderer |
+| Unvollständig | alles Gemeldete stimmt, aber verlangte Angaben (z. B. Bittiefe, HDR-Art) fehlen |
 | Nicht erkannt | StreamAnalyzer meldet einen Fehler |
 | Absturz | Prozess durch Signal oder Rust-Panic beendet |
 | Zeitüberschreitung | keine Antwort innerhalb von `TEST_TIMEOUT` (30 s) |
 | Übersprungen | Testdatei nicht vorhanden |
-| Test ungültig | Testdatei verändert (SHA-256) oder StreamAnalyzer nicht startbar |
+| Test ungültig | Testdatei nicht lesbar oder verändert (SHA-256), oder StreamAnalyzer nicht startbar |
 
-Geprüft wird die Erkennung (`stream-analyzer probe`), nicht Bildqualität oder vollständige Dekodierung. Varianten desselben Codecs (Dolby Atmos in E-AC-3, DTS-HD MA, HE-AAC, xHE-AAC, HDR-Formate) unterscheidet `probe` nicht; „Bestanden“ heißt dort nur, dass der Grundcodec stimmt.
+Stufe 1 prüft nur den Codec. „Bestanden“ heißt bei Dolby Atmos oder HDR10+ dort nur, dass der Grundcodec stimmt; die Variante prüft Stufe 2. Bildqualität und vollständige Dekodierung prüft keine der Stufen.
+
+### Stufe 2
+
+* **Sollwerte** stammen aus FFmpeg 9.1 und MediaInfo. Widersprechen sie sich, wird der Wert nicht geprüft; die Liste steht in [docs/sollwerte-offen.md](docs/sollwerte-offen.md). Bei 273 Dateien ist mindestens ein Wert nur durch FFmpeg belegt. Dort sind gemeinsame Fehler von FFmpeg und StreamAnalyzer nicht erkennbar.
+* **Robustheit:** 171 fehlerhafte, verschlüsselte oder seltene Dateien laufen durch `probe` und `analyze`. Eine saubere Fehlermeldung gilt als bestanden.
+* **Bittiefe** kommt aus dem Feld `bit_depth`, sonst aus der WebCodecs-Kennung. **Varianten** kommen aus `variant` oder `hdr`. Meldet der StreamAnalyzer diese Felder künftig, werden sie ohne Änderung hier geprüft.
+* Netzwerkmitschnitte (PCAP), Untertitel und kopflose G.7xx-Rohdaten der Sammlung sind nicht enthalten.
+
 
 Ohne Oberfläche, z. B. in der CI (Exit 1 bei Absturz oder Zeitüberschreitung, mit `--strict` bei jeder Abweichung):
 
 ```bash
-docker run --rm -v "$HOME/Downloads/AV-Testdateien:/testdaten:ro" streamtest:0.1.0 run
+docker run --rm -v "$HOME/Downloads/AV-Testdateien:/testdaten:ro" streamtest:0.2.0 run --stufe 2
 ```
 
 ## NETGEAR Align Controller
@@ -54,4 +68,6 @@ STREAMANALYZER=../streamanalyzer ./build-app.sh   # baut den Prüfling mit, Erge
 cargo test && cargo clippy --all-targets -- -D warnings
 ```
 
-Eine neue StreamAnalyzer-Version testen: Ordner angeben und neu bauen. Einstellungen: `app.json`. Lizenzen der Testdaten: `LIZENZEN-TESTDATEN.md`.
+Eine neue StreamAnalyzer-Version testen: Ordner angeben und neu bauen. Einstellungen: `app.json`. Lizenzen der Testdaten: `LIZENZEN-TESTDATEN.md`. FFmpeg wird im Image unverändert aus dem [Quelltext](https://github.com/FFmpeg/FFmpeg/tree/n9.1) gebaut (LGPL-2.1+).
+
+Sollwerte neu erzeugen: `scripts/sollwerte.py <AV-Testdateien> [ffprobe]` (braucht `mediainfo`).

@@ -5,7 +5,7 @@ use crate::auth::{Auth, Who};
 use crate::runner::{self, Run, Runner, Verdict};
 use crate::{apphub, tls};
 use axum::body::Body;
-use axum::extract::{Path, Request, State};
+use axum::extract::{Path, Query, Request, State};
 use axum::http::{header, HeaderMap, HeaderValue, Method, Response, StatusCode};
 use axum::middleware::{self, Next};
 use axum::response::IntoResponse;
@@ -209,10 +209,20 @@ async fn password(
     }
 }
 
-async fn tests(State(st): State<Arc<App>>) -> Json<serde_json::Value> {
+#[derive(Deserialize)]
+struct Stage {
+    #[serde(default = "one")]
+    stufe: u8,
+}
+
+fn one() -> u8 {
+    1
+}
+
+async fn tests(State(st): State<Arc<App>>, Query(q): Query<Stage>) -> Json<serde_json::Value> {
     let list: Vec<_> = st
         .runner
-        .cases
+        .cases(q.stufe)
         .iter()
         .map(|c| {
             let mut v = serde_json::to_value(c).unwrap_or_default();
@@ -229,14 +239,18 @@ async fn tests(State(st): State<Arc<App>>) -> Json<serde_json::Value> {
 async fn start(
     State(st): State<Arc<App>>,
     axum::Extension(who): axum::Extension<Who>,
+    Json(q): Json<Stage>,
 ) -> Response<Body> {
+    if !matches!(q.stufe, 1 | 2) {
+        return err(StatusCode::BAD_REQUEST, "unknown_stage");
+    }
     let s = st.clone();
-    let started = st.runner.start(&who.name, move |run| {
-        tracing::info!("Schnelltest beendet: {}", run.summary());
+    let started = st.runner.start(&who.name, q.stufe, move |run| {
+        tracing::info!("Stufe {} beendet: {}", run.stufe, run.summary());
         align(&s, Some(run));
     });
     if started {
-        tracing::info!("Schnelltest gestartet von {}", who.name);
+        tracing::info!("Stufe {} gestartet von {}", q.stufe, who.name);
         StatusCode::ACCEPTED.into_response()
     } else {
         err(StatusCode::CONFLICT, "already_running")
@@ -245,7 +259,7 @@ async fn start(
 
 fn brief(r: &Run) -> serde_json::Value {
     serde_json::json!({
-        "id": r.id, "start_ms": r.start_ms, "ende_ms": r.ende_ms, "pruefling": r.pruefling,
+        "id": r.id, "stufe": r.stufe, "start_ms": r.start_ms, "ende_ms": r.ende_ms, "pruefling": r.pruefling,
         "benutzer": r.benutzer, "abgebrochen": r.abgebrochen, "geprueft": r.tested(),
         "bestanden": r.count(Verdict::Bestanden),
     })
@@ -291,7 +305,7 @@ async fn run_csv(State(st): State<Arc<App>>, Path(id): Path<String>) -> Response
                 format!("attachment; filename=\"streamtest-{}.csv\"", r.id),
             ),
         ],
-        runner::csv(&r, &st.runner.cases),
+        runner::csv(&r, st.runner.cases(r.stufe)),
     )
         .into_response()
 }
@@ -301,7 +315,14 @@ fn latest(r: &Runner) -> Option<Run> {
 }
 
 fn align(st: &App, run: Option<&Run>) {
-    let last = run.map(|r| format!("{} ({})", r.summary(), apphub::iso_ms(r.start_ms)));
+    let last = run.map(|r| {
+        format!(
+            "Stufe {}: {} ({})",
+            r.stufe,
+            r.summary(),
+            apphub::iso_ms(r.start_ms)
+        )
+    });
     apphub::write_align_info(st.tls, st.auth.default_login_user(), last);
 }
 
@@ -359,14 +380,14 @@ pub async fn run(o: Opts) -> anyhow::Result<()> {
     align(&st, latest(&st.runner).as_ref());
     let found = st
         .runner
-        .cases
+        .cases(2)
         .iter()
         .filter(|c| st.runner.locate(c).is_some())
         .count();
     tracing::info!(
         "Prüfling: {}, Testdateien: {found} von {}",
         st.runner.analyzer_version().await,
-        st.runner.cases.len()
+        st.runner.cases(2).len()
     );
     let svc = middleware::from_fn(apphub::strip_prefix).layer(router(st));
     // Äußerer Router ohne Routen: der Präfix fällt weg, bevor der innere Router zuordnet

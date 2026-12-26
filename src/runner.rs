@@ -1,5 +1,5 @@
-//! Schnelltest: startet den Prüfling (`stream-analyzer probe <datei>`) für jeden Testfall als
-//! eigenen Prozess. Ein Absturz oder Hänger trifft damit nur diesen Testfall, nie die App.
+//! Stufe 1 (Schnelltest) und Stufe 2 (Volltest): startet den Prüfling
+//! (`stream-analyzer probe <datei>`) für jeden Testfall als eigenen Prozess. Ein Absturz oder Hänger trifft damit nur diesen Testfall, nie die App.
 //!
 //! Geöffnet werden ausschließlich die Dateien aus dem fest eingebauten Katalog, nie Adressen
 //! oder Pfade aus einer Anfrage. Es laufen keine Live-Quellen über den Controller.
@@ -18,6 +18,36 @@ const MAX_OUTPUT: u64 = 1024 * 1024;
 const MEM_LIMIT: u64 = 2 * 1024 * 1024 * 1024;
 const KEEP_RUNS: usize = 50;
 
+/// Was ein Testfall verlangt
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Kind {
+    /// erkennen und Sollwerte treffen
+    #[default]
+    Positiv,
+    /// fehlerhafte, verschlüsselte oder exotische Datei: nur kein Absturz und kein Hänger
+    Robust,
+}
+
+/// Sollwerte der Stufe 2; fehlende Werte werden nicht geprüft
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Target {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub breite: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hoehe: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bit: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub abtastrate: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kanaele: Option<u64>,
+    /// z. B. "HDR10+", "Dolby Atmos", "HE-AAC v2"
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub variante: Option<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Case {
     pub id: String,
@@ -34,10 +64,19 @@ pub struct Case {
     pub url: String,
     pub sha256: String,
     pub groesse: u64,
+    #[serde(default)]
+    pub art: Kind,
+    #[serde(default)]
+    pub soll: Target,
 }
 
-pub fn catalog() -> Vec<Case> {
-    serde_json::from_str(include_str!("../tests/schnelltest.json")).expect("Testkatalog ist gültig")
+/// Testkatalog der Stufe 1 oder 2
+pub fn catalog(stage: u8) -> Vec<Case> {
+    let json = match stage {
+        2 => include_str!("../tests/volltest.json"),
+        _ => include_str!("../tests/schnelltest.json"),
+    };
+    serde_json::from_str(json).expect("Testkatalog ist gültig")
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -46,6 +85,8 @@ pub enum Verdict {
     Bestanden,
     /// Datei gelesen, aber Codec fehlt oder ist ein anderer
     Abweichung,
+    /// Alles Gemeldete stimmt, aber der Prüfling liefert verlangte Angaben nicht
+    Unvollstaendig,
     /// Prüfling meldet einen Fehler
     NichtErkannt,
     Absturz,
@@ -68,6 +109,8 @@ pub struct CaseResult {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Run {
     pub id: String,
+    #[serde(default = "first_stage")]
+    pub stufe: u8,
     pub start_ms: u64,
     pub ende_ms: Option<u64>,
     pub abgebrochen: bool,
@@ -75,6 +118,10 @@ pub struct Run {
     pub gesamt: usize,
     pub benutzer: String,
     pub ergebnisse: Vec<CaseResult>,
+}
+
+fn first_stage() -> u8 {
+    1
 }
 
 impl Run {
@@ -133,29 +180,120 @@ fn describe(streams: &[serde_json::Value]) -> String {
         .join(" + ")
 }
 
+/// Bittiefe aus der WebCodecs-Kennung, soweit sie eindeutig darin steht
+fn webcodec_depth(w: &str) -> Option<u64> {
+    let p: Vec<&str> = w.split('.').collect();
+    match *p.first()? {
+        "av01" | "vp09" => p.get(3)?.parse().ok(),
+        "hvc1" | "hev1" => match *p.get(1)? {
+            "1" => Some(8),
+            "2" => Some(10),
+            _ => None,
+        },
+        "avc1" => match p.get(1)?.get(..2)? {
+            "42" | "4D" | "58" | "64" => Some(8),
+            "6E" => Some(10),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// Variante aus eigenen Feldern des Prüflings (`variant`, `hdr`) oder der AAC-Kennung
+fn variant(s: &serde_json::Value) -> Option<String> {
+    for k in ["variant", "hdr"] {
+        if let Some(v) = s[k].as_str().filter(|v| !v.is_empty()) {
+            return Some(v.into());
+        }
+    }
+    match s["webcodec"].as_str()? {
+        "mp4a.40.5" => Some("HE-AAC".into()),
+        "mp4a.40.29" => Some("HE-AAC v2".into()),
+        "mp4a.40.42" => Some("xHE-AAC".into()),
+        "mp4a.40.2" => Some("AAC-LC".into()),
+        _ => None,
+    }
+}
+
 /// Vergleicht die Ausgabe des Prüflings mit dem Sollwert.
 pub fn judge(case: &Case, out: &serde_json::Value) -> (Verdict, String, String) {
     let empty = Vec::new();
     let streams = out["streams"].as_array().unwrap_or(&empty);
     let seen = describe(streams);
-    let mut missing = Vec::new();
-    for (kind, label, want) in [
-        ("video", "Video", &case.video),
-        ("audio", "Audio", &case.audio),
-    ] {
-        let hit = want.is_empty()
-            || streams.iter().any(|s| {
-                s["kind"] == kind && want.contains(&norm(s["codec"].as_str().unwrap_or("")))
-            });
-        if !hit {
-            missing.push(format!("{label}: erwartet {}", want.join(" oder ")));
+    if case.art == Kind::Robust {
+        return (Verdict::Bestanden, seen, "ohne Absturz gelesen".into());
+    }
+    let (mut wrong, mut open) = (Vec::new(), Vec::new());
+    let find = |kind: &str, want: &[String]| {
+        streams
+            .iter()
+            .find(|s| s["kind"] == kind && want.contains(&norm(s["codec"].as_str().unwrap_or(""))))
+    };
+    let (video, audio) = (find("video", &case.video), find("audio", &case.audio));
+    for (hit, label, want) in [(video, "Video", &case.video), (audio, "Audio", &case.audio)] {
+        if hit.is_none() && !want.is_empty() {
+            wrong.push(format!("{label}: erwartet {}", want.join(" oder ")));
         }
     }
-    if missing.is_empty() {
-        (Verdict::Bestanden, seen, String::new())
-    } else {
-        (Verdict::Abweichung, seen, missing.join("; "))
+    let t = &case.soll;
+    let mut number = |s: Option<&serde_json::Value>, key: &str, label: &str, want: Option<u64>| {
+        if let (Some(s), Some(want)) = (s, want) {
+            match s[key].as_u64().unwrap_or(0) {
+                0 => open.push(label.to_string()),
+                got if got != want => {
+                    wrong.push(format!("{label}: erwartet {want}, gemeldet {got}"))
+                }
+                _ => {}
+            }
+        }
+    };
+    number(video, "width", "Breite", t.breite);
+    number(video, "height", "Höhe", t.hoehe);
+    number(audio, "sample_rate", "Abtastrate", t.abtastrate);
+    number(audio, "channels", "Kanäle", t.kanaele);
+    if let (Some(v), Some(want)) = (video, t.bit) {
+        let own = v["bit_depth"].as_u64().filter(|b| *b > 0);
+        let web = webcodec_depth(v["webcodec"].as_str().unwrap_or(""));
+        match own.or(web) {
+            // Main 10 und High 10 dürfen auch 8 Bit enthalten
+            Some(10) if want == 8 && own.is_none() => {}
+            Some(got) if got != want => {
+                let src = if own.is_some() {
+                    ""
+                } else {
+                    " in der WebCodecs-Kennung"
+                };
+                wrong.push(format!("Bittiefe: erwartet {want}, gemeldet {got}{src}"));
+            }
+            None if want > 8 => open.push(format!("Bittiefe ({want})")),
+            _ => {}
+        }
     }
+    if let (Some(s), Some(want)) = (video.or(audio), &t.variante) {
+        match variant(s) {
+            Some(got) if norm_variant(&got) != norm_variant(want) => {
+                wrong.push(format!("Variante: erwartet {want}, gemeldet {got}"))
+            }
+            Some(_) => {}
+            None => open.push(want.clone()),
+        }
+    }
+    let missing = format!("nicht gemeldet: {}", open.join(", "));
+    match (wrong.is_empty(), open.is_empty()) {
+        (true, true) => (Verdict::Bestanden, seen, String::new()),
+        (true, false) => (Verdict::Unvollstaendig, seen, missing),
+        (false, true) => (Verdict::Abweichung, seen, wrong.join("; ")),
+        (false, false) => (
+            Verdict::Abweichung,
+            seen,
+            format!("{}; {missing}", wrong.join("; ")),
+        ),
+    }
+}
+
+/// "HDR10+" und "HDR10" müssen unterscheidbar bleiben
+fn norm_variant(s: &str) -> String {
+    norm(&s.replace('+', "plus"))
 }
 
 pub struct Runner {
@@ -164,7 +302,8 @@ pub struct Runner {
     pub runs_dir: PathBuf,
     pub timeout: Duration,
     pub jobs: usize,
-    pub cases: Vec<Case>,
+    /// Kataloge der Stufen 1 und 2
+    cases: [Vec<Case>; 2],
     current: Mutex<Option<Run>>,
 }
 
@@ -182,9 +321,13 @@ impl Runner {
             runs_dir: data_dir.join("laeufe"),
             timeout,
             jobs: jobs.clamp(1, 16),
-            cases: catalog(),
+            cases: [catalog(1), catalog(2)],
             current: Mutex::new(None),
         }
+    }
+
+    pub fn cases(&self, stage: u8) -> &[Case] {
+        &self.cases[usize::from(stage == 2)]
     }
 
     pub fn locate(&self, case: &Case) -> Option<PathBuf> {
@@ -234,7 +377,14 @@ impl Runner {
         )
         .await;
         match out {
-            Ok(Ok(o)) if o.status.success() => String::from_utf8_lossy(&o.stdout).trim().into(),
+            Ok(Ok(o)) if o.status.success() => {
+                let v = String::from_utf8_lossy(&o.stdout).trim().to_string();
+                // z. B. "FFmpeg 9.1", im Image gesetzt
+                match std::env::var("ANALYZER_INFO") {
+                    Ok(i) if !i.is_empty() => format!("{v} ({i})"),
+                    _ => v,
+                }
+            }
             _ => "nicht startbar".into(),
         }
     }
@@ -264,25 +414,68 @@ impl Runner {
                 "Testdatei fehlt: Sammlung nicht eingebunden".into(),
             );
         };
-        let (p, want) = (path.clone(), case.sha256.clone());
-        let intact = tokio::task::spawn_blocking(move || file_sha256(&p).is_ok_and(|h| h == want));
-        if !intact.await.unwrap_or(false) {
-            return (
-                Verdict::Ungueltig,
-                none(),
-                "Testdatei beschädigt oder verändert (SHA-256)".into(),
-            );
-        }
-        let mut child = match self.command().arg("probe").arg(&path).spawn() {
-            Ok(c) => c,
-            Err(e) => {
+        let p = path.clone();
+        let hash = tokio::task::spawn_blocking(move || file_sha256(&p)).await;
+        match hash {
+            Ok(Ok(h)) if h == case.sha256 => {}
+            Ok(Err(e)) => {
                 return (
                     Verdict::Ungueltig,
                     none(),
-                    format!("StreamAnalyzer nicht startbar: {e}"),
+                    format!(
+                        "Testdatei nicht lesbar: {e} (Abhilfe: chmod -R a+rX auf die Sammlung)"
+                    ),
                 )
             }
+            _ => {
+                return (
+                    Verdict::Ungueltig,
+                    none(),
+                    "Testdatei beschädigt oder verändert (SHA-256)".into(),
+                )
+            }
+        }
+        let probe = self.execute_analyzer(&["probe"], &path).await;
+        if case.art == Kind::Positiv {
+            return match probe {
+                Ok(v) => judge(case, &v),
+                Err((v, m)) => (v, none(), m),
+            };
+        }
+        // Robustheit: auch den Analyse- und Dekodierweg durchlaufen; eine saubere Fehlermeldung ist ein gutes Ergebnis
+        let seen = match &probe {
+            Ok(v) => describe(v["streams"].as_array().map_or(&[][..], Vec::as_slice)),
+            Err((Verdict::NichtErkannt, _)) => none(),
+            Err((v, m)) => return (*v, none(), m.clone()),
         };
+        match self
+            .execute_analyzer(&["analyze", "--seconds", "2"], &path)
+            .await
+        {
+            Err((v, m)) if v != Verdict::NichtErkannt => (v, seen, format!("Analyse: {m}")),
+            _ if probe.is_ok() => (Verdict::Bestanden, seen, "ohne Absturz gelesen".into()),
+            _ => (Verdict::Bestanden, seen, "sauber abgewiesen".into()),
+        }
+    }
+
+    /// Startet den Prüfling mit einer Datei und liefert sein JSON oder die Art des Fehlschlags.
+    async fn execute_analyzer(
+        &self,
+        args: &[&str],
+        path: &Path,
+    ) -> Result<serde_json::Value, (Verdict, String)> {
+        let mut child = self
+            .command()
+            .args(&args[..1])
+            .arg(path)
+            .args(&args[1..])
+            .spawn()
+            .map_err(|e| {
+                (
+                    Verdict::Ungueltig,
+                    format!("StreamAnalyzer nicht startbar: {e}"),
+                )
+            })?;
         let (so, se) = (child.stdout.take(), child.stderr.take());
         let work = async {
             let (mut out, mut errs) = (Vec::new(), Vec::new());
@@ -301,17 +494,17 @@ impl Runner {
         };
         // Läuft die Zeit ab, wird `child` verworfen und der Prozess beendet (kill_on_drop)
         let Ok((status, out, errs)) = tokio::time::timeout(self.timeout, work).await else {
-            return (
+            return Err((
                 Verdict::Zeit,
-                none(),
                 format!("keine Antwort nach {} s", self.timeout.as_secs()),
-            );
+            ));
         };
-        let status = match status {
-            Ok(s) => s,
-            Err(e) => return (Verdict::Ungueltig, none(), e.to_string()),
-        };
+        let status = status.map_err(|e| (Verdict::Ungueltig, e.to_string()))?;
         let errs = String::from_utf8_lossy(&errs);
+        // Panic in einem Nebenthread: der Prüfling endet trotzdem mit 0
+        if let Some(l) = errs.lines().find(|l| l.contains("panicked at")) {
+            return Err((Verdict::Absturz, l.trim().into()));
+        }
         let last = errs
             .lines()
             .rev()
@@ -321,33 +514,20 @@ impl Runner {
             .to_string();
         use std::os::unix::process::ExitStatusExt;
         if let Some(sig) = status.signal() {
-            return (Verdict::Absturz, none(), format!("Signal {sig}: {last}"));
+            return Err((Verdict::Absturz, format!("Signal {sig}: {last}")));
         }
         match status.code() {
-            Some(0) => match serde_json::from_slice(&out) {
-                Ok(v) => judge(case, &v),
-                Err(e) => (
-                    Verdict::NichtErkannt,
-                    none(),
-                    format!("Ausgabe kein JSON: {e}"),
-                ),
-            },
+            Some(0) => serde_json::from_slice(&out)
+                .map_err(|e| (Verdict::NichtErkannt, format!("Ausgabe kein JSON: {e}"))),
             // Rust beendet ein Programm nach einem Panic mit 101
-            Some(101) => (Verdict::Absturz, none(), format!("Panic: {last}")),
-            c => (
-                Verdict::NichtErkannt,
-                none(),
-                if last.is_empty() {
-                    format!("Ende mit Code {c:?}")
-                } else {
-                    last
-                },
-            ),
+            Some(101) => Err((Verdict::Absturz, format!("Panic: {last}"))),
+            c if last.is_empty() => Err((Verdict::NichtErkannt, format!("Ende mit Code {c:?}"))),
+            _ => Err((Verdict::NichtErkannt, last)),
         }
     }
 
     /// Belegt den Lauf; `None`, wenn schon einer läuft.
-    fn begin(&self, user: &str) -> Option<Run> {
+    fn begin(&self, user: &str, stage: u8) -> Option<Run> {
         let mut cur = lk(&self.current);
         if cur.as_ref().is_some_and(|r| r.ende_ms.is_none()) {
             return None;
@@ -356,7 +536,8 @@ impl Runner {
         let run = Run {
             id: start.to_string(),
             start_ms: start,
-            gesamt: self.cases.len(),
+            stufe: stage,
+            gesamt: self.cases(stage).len(),
             benutzer: user.into(),
             ..Default::default()
         };
@@ -364,14 +545,19 @@ impl Runner {
         Some(run)
     }
 
-    pub fn start(self: &Arc<Self>, user: &str, done: impl FnOnce(&Run) + Send + 'static) -> bool {
-        let Some(run) = self.begin(user) else {
+    pub fn start(
+        self: &Arc<Self>,
+        user: &str,
+        stage: u8,
+        done: impl FnOnce(&Run) + Send + 'static,
+    ) -> bool {
+        let Some(run) = self.begin(user, stage) else {
             return false;
         };
         let me = self.clone();
         tokio::spawn(async move {
             let guard = Unfinished(me.clone(), run.id.clone());
-            let run = me.execute().await;
+            let run = me.execute(stage).await;
             drop(guard);
             done(&run);
         });
@@ -379,12 +565,12 @@ impl Runner {
     }
 
     /// Alle Testfälle abarbeiten (höchstens `jobs` gleichzeitig) und den Lauf speichern.
-    async fn execute(self: &Arc<Self>) -> Run {
+    async fn execute(self: &Arc<Self>, stage: u8) -> Run {
         let version = self.analyzer_version().await;
         self.update(|r| r.pruefling = version);
         let sem = Arc::new(tokio::sync::Semaphore::new(self.jobs));
         let mut set = tokio::task::JoinSet::new();
-        for case in self.cases.clone() {
+        for case in self.cases(stage).to_vec() {
             let (me, sem) = (self.clone(), sem.clone());
             set.spawn(async move {
                 let _permit = sem.acquire_owned().await;
@@ -397,10 +583,15 @@ impl Runner {
                 tracing::error!("Testfall abgebrochen: {e}");
             }
         }
-        let order: Vec<&str> = self.cases.iter().map(|c| c.id.as_str()).collect();
+        let order: std::collections::HashMap<&str, usize> = self
+            .cases(stage)
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.id.as_str(), i))
+            .collect();
         self.update(|r| {
             r.ergebnisse
-                .sort_by_key(|x| order.iter().position(|o| *o == x.id));
+                .sort_by_key(|x| order.get(x.id.as_str()).copied());
             r.abgebrochen = r.ergebnisse.len() < r.gesamt;
             r.ende_ms = Some(now_ms());
         });
@@ -411,9 +602,9 @@ impl Runner {
         run
     }
 
-    pub async fn run_once(self: &Arc<Self>) -> Run {
-        self.begin("Kommandozeile");
-        self.execute().await
+    pub async fn run_once(self: &Arc<Self>, stage: u8) -> Run {
+        self.begin("Kommandozeile", stage);
+        self.execute(stage).await
     }
 
     fn update(&self, f: impl FnOnce(&mut Run)) {
@@ -522,7 +713,7 @@ mod tests {
     use std::os::unix::fs::PermissionsExt;
 
     fn case(video: &[&str], audio: &[&str]) -> Case {
-        let mut c = catalog().remove(0);
+        let mut c = catalog(1).remove(0);
         c.video = video.iter().map(|s| s.to_string()).collect();
         c.audio = audio.iter().map(|s| s.to_string()).collect();
         c
@@ -530,21 +721,27 @@ mod tests {
 
     #[test]
     fn catalog_is_consistent() {
-        let c = catalog();
-        let mut ids: Vec<_> = c.iter().map(|x| &x.id).collect();
-        ids.sort();
-        ids.dedup();
-        assert_eq!(ids.len(), c.len(), "doppelte Kennung");
-        for x in &c {
-            assert!(!x.video.is_empty() || !x.audio.is_empty(), "{}", x.id);
-            assert!(!x.datei.starts_with('/') && !x.datei.contains(".."));
-            assert_eq!(x.sha256.len(), 64);
-            assert!(x.video.iter().chain(&x.audio).all(|s| *s == norm(s)));
-            if x.mitgeliefert {
-                let p = Path::new(env!("CARGO_MANIFEST_DIR"))
-                    .join("testdaten")
-                    .join(&x.datei);
-                assert_eq!(file_sha256(&p).unwrap(), x.sha256, "{}", x.datei);
+        for stage in [1, 2] {
+            let c = catalog(stage);
+            let mut ids: Vec<_> = c.iter().map(|x| &x.id).collect();
+            ids.sort();
+            ids.dedup();
+            assert_eq!(ids.len(), c.len(), "doppelte Kennung");
+            for x in &c {
+                assert!(
+                    x.art == Kind::Robust || !x.video.is_empty() || !x.audio.is_empty(),
+                    "{}",
+                    x.id
+                );
+                assert!(!x.datei.starts_with('/') && !x.datei.contains(".."));
+                assert_eq!(x.sha256.len(), 64);
+                assert!(x.video.iter().chain(&x.audio).all(|s| *s == norm(s)));
+                if x.mitgeliefert {
+                    let p = Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("testdaten")
+                        .join(&x.datei);
+                    assert_eq!(file_sha256(&p).unwrap(), x.sha256, "{}", x.datei);
+                }
             }
         }
     }
@@ -566,6 +763,38 @@ mod tests {
         assert_eq!(judge(&case(&["vvc"], &[]), &none).0, Verdict::Abweichung);
     }
 
+    #[test]
+    fn stage_two_values() {
+        let mut c = case(&["vp9"], &[]);
+        c.soll = Target {
+            breite: Some(320),
+            bit: Some(10),
+            ..Default::default()
+        };
+        let mut s = serde_json::json!({"kind":"video","codec":"vp9","width":320,"webcodec":"vp09.00.41.08"});
+        let run = |c: &Case, s: &serde_json::Value| judge(c, &serde_json::json!({"streams":[s]}));
+        let (v, _, m) = run(&c, &s);
+        assert_eq!(v, Verdict::Abweichung);
+        assert!(m.contains("erwartet 10, gemeldet 8 in der WebCodecs-Kennung"));
+        s["bit_depth"] = 10.into();
+        assert_eq!(run(&c, &s).0, Verdict::Bestanden);
+        c.soll.variante = Some("HDR10+".into());
+        let (v, _, m) = run(&c, &s);
+        assert_eq!(
+            (v, m.as_str()),
+            (Verdict::Unvollstaendig, "nicht gemeldet: HDR10+")
+        );
+        s["hdr"] = "HDR10".into();
+        assert_eq!(run(&c, &s).0, Verdict::Abweichung);
+        s["hdr"] = "hdr10+".into();
+        assert_eq!(run(&c, &s).0, Verdict::Bestanden);
+        s["width"] = 0.into();
+        assert_eq!(run(&c, &s).0, Verdict::Unvollstaendig);
+        assert_eq!(webcodec_depth("hvc1.4.4.L93.B0"), None);
+        assert_eq!(webcodec_depth("avc1.6E000D"), Some(10));
+        assert_eq!(webcodec_depth("avc1.é"), None);
+    }
+
     /// Prüflinge nachbilden: ok, Fehler, Panic, Signal, Hänger
     #[tokio::test]
     async fn verdicts_from_processes() {
@@ -582,6 +811,10 @@ mod tests {
             ),
             ("echo 'Error: kaputt' >&2; exit 1", Verdict::NichtErkannt),
             ("exit 101", Verdict::Absturz),
+            (
+                r#"echo "thread 'w' panicked at x.rs:1" >&2; echo '{}'"#,
+                Verdict::Absturz,
+            ),
             ("kill -SEGV $$", Verdict::Absturz),
             ("exec /bin/sleep 30", Verdict::Zeit),
             ("echo kein json", Verdict::NichtErkannt),
@@ -594,6 +827,14 @@ mod tests {
             std::fs::set_permissions(&bin, std::fs::Permissions::from_mode(0o755)).unwrap();
             let r = Runner::new(bin, vec![dir.clone()], &dir, Duration::from_secs(1), 1);
             assert_eq!(r.run_case(&c).await.ergebnis, want, "{body}");
+            // Negativtest: saubere Ablehnung zählt als bestanden, Absturz und Hänger nicht
+            let mut n = c.clone();
+            n.art = Kind::Robust;
+            let want = match want {
+                Verdict::NichtErkannt => Verdict::Bestanden,
+                w => w,
+            };
+            assert_eq!(r.run_case(&n).await.ergebnis, want, "robust: {body}");
         }
         let r = Runner::new(
             dir.join("fehlt"),
@@ -612,7 +853,7 @@ mod tests {
 
     #[test]
     fn csv_is_safe() {
-        let cases = catalog();
+        let cases = catalog(1);
         let run = Run {
             ergebnisse: vec![CaseResult {
                 id: cases[0].id.clone(),

@@ -7,10 +7,21 @@
 # ---------------------------------------------------------------------------
 FROM ubuntu:24.04 AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates cargo-1.97 rustc-1.97 gcc pkg-config clang \
-      libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+      ca-certificates git make nasm zlib1g-dev libdav1d-dev \
+      cargo-1.97 rustc-1.97 gcc pkg-config clang \
     && rm -rf /var/lib/apt/lists/*
 ENV PATH=/usr/lib/rust-1.97/bin:$PATH
+
+# Aktuelles FFmpeg-Release aus dem Quelltext (Ubuntu liefert 6.1). Beim Anheben Tag und Commit ändern.
+ARG FFMPEG_VERSION=9.1
+ARG FFMPEG_COMMIT=74e4393595cf2b5857f0da925c4e0dd74ea306e5
+RUN git clone -q --depth 1 -b "n$FFMPEG_VERSION" https://github.com/FFmpeg/FFmpeg /ffmpeg \
+    && cd /ffmpeg && test "$(git rev-parse HEAD)" = "$FFMPEG_COMMIT" \
+    && ./configure --prefix=/usr/local --enable-shared --disable-static --disable-programs --disable-doc \
+         --disable-debug --disable-autodetect --enable-zlib --enable-libdav1d \
+    && make -j"$(nproc)" && make install && ldconfig \
+    && mkdir -p /lizenzen && cp COPYING.LGPLv2.1 /lizenzen/FFmpeg-LGPL-2.1.txt \
+    && cp /usr/share/doc/libdav1d-dev/copyright /lizenzen/dav1d.txt
 
 WORKDIR /analyzer
 COPY --from=streamanalyzer Cargo.toml Cargo.lock ./
@@ -31,6 +42,7 @@ RUN scripts/rootfs.sh /rootfs /app/target/release/streamtest /analyzer/target/re
 # Laufzeit ohne Betriebssystem-Werkzeuge: keine Shell, kein apt (wie AV Pilot)
 FROM scratch
 ARG VERSION=dev
+ARG FFMPEG_VERSION=9.1
 LABEL org.opencontainers.image.title="StreamTest" \
       org.opencontainers.image.description="Schnelltest für den StreamAnalyzer: ein Test je Video-, Audio- und Containerstandard" \
       org.opencontainers.image.version="${VERSION}" \
@@ -38,7 +50,8 @@ LABEL org.opencontainers.image.title="StreamTest" \
 COPY --from=build /rootfs/ /
 COPY --chmod=755 testdaten /opt/streamtest/testdaten
 COPY --chmod=644 LICENSE LIZENZEN-TESTDATEN.md /opt/streamtest/
-ENV PORT=8080 DATA_DIR=/data ANALYZER=/usr/bin/stream-analyzer \
+COPY --from=build --chmod=755 /lizenzen /opt/streamtest/lizenzen
+ENV PORT=8080 DATA_DIR=/data ANALYZER=/usr/bin/stream-analyzer ANALYZER_INFO="FFmpeg ${FFMPEG_VERSION}" \
     TEST_DIRS=/testdaten,/opt/streamtest/testdaten
 USER 10001:10001
 VOLUME /data

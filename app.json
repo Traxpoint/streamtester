@@ -1,11 +1,11 @@
 {
   "name": "streamtest",
   "displayName": "StreamTest",
-  "version": "0.1.0",
-  "description": "Schnelltest für den StreamAnalyzer: prüft mit einer Datei je Video-, Audio- und Containerstandard, ob jedes Format erkannt wird und nichts abstürzt. Öffnet nur die eigenen Testdateien, keine Live-Quellen.",
+  "version": "0.2.0",
+  "description": "Testet den StreamAnalyzer in zwei Stufen: Schnelltest mit einer Datei je Video-, Audio- und Containerstandard, Volltest mit Sollwerten und fehlerhaften Dateien. Öffnet nur die eigenen Testdateien, keine Live-Quellen.",
   "license": "GPL-3.0-or-later",
   "architectures": ["amd64"],
-  "image": "streamtest:0.1.0",
+  "image": "streamtest:0.2.0",
   "command": ["serve"],
   "ports": [
     { "container": 8080, "protocol": "tcp", "description": "Weboberfläche (HTTPS; als App auf dem Align Controller HTTP hinter dessen Proxy)" }
@@ -13,7 +13,7 @@
   "websocket": false,
   "volumes": [
     { "container": "/data", "description": "Benutzer (auth.json), Testläufe (laeufe/, die letzten 50), TLS-Zertifikat (tls/)" },
-    { "container": "/testdaten", "optional": true, "description": "Optional, nur lesend: Ordner AV-Testdateien für die 24 Formate, deren Dateien nicht mitgeliefert werden" }
+    { "container": "/testdaten", "optional": true, "description": "Optional, nur lesend: Ordner AV-Testdateien für alle Tests, deren Dateien nicht mitgeliefert werden" }
   ],
   "environment": [
     { "name": "PORT", "default": "8080", "description": "Port der Weboberfläche" },

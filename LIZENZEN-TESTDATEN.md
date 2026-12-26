@@ -50,6 +50,7 @@ Mitgelieferte Dateien liegen im Container unter `/opt/streamtest/testdaten` und 
 | [03_Container/MP4_ISOBMFF/10_fragments.mp4](https://github.com/MPEGGroup/FileFormatConformance/blob/767a5bcb9fa4841d1b3bb0ca112a6e7d4c6bf067/data/file_features/published/isobmff/10_fragments.mp4) | MPEGGroup/FileFormatConformance | Clear BSD |
 | [03_Container/MXF_IMF/D10/sample.mxf](https://github.com/bbc/bmx/blob/278a9027580ea5f4a27d5d5040d5dc208c6ef538/test/d10_qt_klv/sample.mxf) | bbc/bmx | BSD-3-Clause (BBC) |
 | [03_Container/MXF_IMF/IMF_Netflix-Photon/PHDR/VIDEO_23e9a145-f2da-4183-86b2-1c399db41afb.mxf](https://github.com/Netflix/photon/blob/054c696121a5e2da20b9add2c2f9b9925ca37d26/src/test/resources/TestIMP/PHDR/VIDEO_23e9a145-f2da-4183-86b2-1c399db41afb.mxf) | Netflix/photon | Apache-2.0 (Netflix) |
+| [01_Video/SpeedHQ_NDI-Codec/speedhq_testbild_422.avi](testdaten/01_Video/SpeedHQ_NDI-Codec/speedhq_testbild_422.avi) | selbst erzeugt (FFmpeg-Testbild) | CC0 1.0 |
 
 Nicht mitgeliefert, weil die Lizenz das Weitergeben nicht klar erlaubt oder einschränkt. Diese Dateien kommen aus der eingebundenen Sammlung:
 
@@ -58,7 +59,6 @@ Nicht mitgeliefert, weil die Lizenz das Weitergeben nicht klar erlaubt oder eins
 * MPEG-1 Video: 01_Video/MPEG-1/full_pel.m1v (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
 * JPEG 2000: 01_Video/JPEG_2000/Konformitaet_ISO-15444-4/p0_01.j2k (uclouvain/openjpeg-data, Nur zu JPEG-2000-Konformitätstests, siehe COPYRIGHT)
 * JPEG 2000 High Throughput: 01_Video/JPEG_2000/HTJ2K/Bretagne1_ht.j2k (uclouvain/openjpeg-data, Nur zu JPEG-2000-Konformitätstests, siehe COPYRIGHT)
-* SpeedHQ (NDI-Codec), Rohdaten: 01_Video/SpeedHQ_NDI-Codec/progressive.shq2 (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
 * Apple ProRes 422: 01_Video/Apple_ProRes/Sequence_1-Apple_ProRes_422.mov (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
 * DNxHD / VC-3: 01_Video/DNxHD_DNxHR_VC-3/dnxhd100_cid1260.mov (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
 * CineForm / VC-5: 01_Video/CineForm/cfhd_422.avi (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)

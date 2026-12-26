@@ -44,10 +44,11 @@
 <main id="app" hidden>
   <div class="head">
     <div>
-      <h1 data-t="title"></h1>
+      <h1 id="heading"></h1>
       <p class="muted"><span data-t="subject"></span> <span id="analyzer"></span></p>
     </div>
     <span class="spacer"></span>
+    <label class="inline"><span data-t="stage"></span> <select id="stage"></select></label>
     <label class="inline"><span data-t="run"></span> <select id="runs"></select></label>
     <a id="csv" class="button" download data-t="csv"></a>
     <button id="start" class="primary" type="button" data-t="start"></button>
