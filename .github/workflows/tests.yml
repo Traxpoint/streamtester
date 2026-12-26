@@ -1,0 +1,55 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Format, Clippy, Unit-Tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # feste Version wie im Dockerfile; bewusst anheben
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: for f in static/*.js; do node --check "$f"; done
+
+  container:
+    name: Container bauen, Schnelltest ausführen
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # eigener Klon: actions/checkout kann keine SHA-256-Repositorys auschecken
+      - name: StreamAnalyzer holen (Prüfling)
+        run: git clone --depth 1 https://github.com/Traxpoint/streamanalyzer ../streamanalyzer
+      - run: docker build --build-context streamanalyzer=../streamanalyzer -t streamtest:ci .
+      - name: Schnelltest mit den mitgelieferten Dateien (Fehler nur bei Absturz oder Zeitüberschreitung)
+        run: docker run --rm streamtest:ci run
+      - name: Probestart wie auf dem Align Controller
+        run: |
+          docker run -d --name st --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --memory 512m --tmpfs /data:uid=10001 -e APP_ID=1 -e APP_NAME=streamtest -p 8080:8080 streamtest:ci
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8080/apps/streamtest/ | grep -q StreamTest
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/tests)" = 401
+          docker exec st /usr/bin/streamtest healthcheck
+          docker stop st
+          test "$(docker inspect -f '{{.State.ExitCode}}' st)" = 0

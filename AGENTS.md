@@ -1,0 +1,22 @@
+# AGENTS.md – StreamTest
+
+Schwesterprojekt von AV Pilot und StreamAnalyzer; deren Regeln gelten weiter.
+
+## Regeln
+- **Keine Live-Quellen über den Controller.** Geöffnet werden nur Dateien aus `tests/schnelltest.json`, nie Pfade oder Adressen aus einer Anfrage.
+- Der Prüfling läuft je Testfall als eigener Prozess mit Zeit- und Speichergrenze. Sein Absturz ist ein Ergebnis, nie ein Fehler der App.
+- Ins Image nur Testdateien mit klarer Lizenz zur Weitergabe (`mitgeliefert: true`), sonst aus `/testdaten`.
+- Adressen im Frontend immer relativ (Pfad-Präfix auf dem Align Controller). Texte in `static/i18n.js` immer Deutsch und Englisch.
+
+## Aufbau
+- `runner.rs` Testkatalog, Prozessstart, Bewertung (`judge`), Läufe (`DATA_DIR/laeufe`, letzte 50), CSV.
+- `server.rs` axum: Anmeldung, `/api/tests`, `/api/runs`, `/health`; CSP ohne Inline-Code; Herkunftsprüfung bei POST.
+- `apphub.rs` Pfad-Präfix, `APP_ID`, `align-app.json` (aus AV Pilot verschlankt).
+- `auth.rs`, `fsutil.rs`, `sync.rs`, `tls.rs`, `health.rs` aus StreamAnalyzer übernommen; Korrekturen dort und hier nachziehen.
+- `scripts/rootfs.sh` stellt das Laufzeit-Image (`FROM scratch`) aus Programmen und Bibliotheken zusammen.
+
+## Neuer Testfall
+Eintrag in `tests/schnelltest.json`; Codec-Namen klein und ohne Sonderzeichen, wie `stream-analyzer probe` sie ausgibt. Den Sollwert aus der Datei ermitteln (z. B. ffprobe), nicht aus dem Dateinamen. Bei `mitgeliefert: true` Datei nach `testdaten/` und Lizenz in `LIZENZEN-TESTDATEN.md`.
+
+## Offen
+- Weitere Stufen: vollständiger Sollwertvergleich (Auflösung, Bittiefe, Kanäle), Negativtests, Netzwerkmitschnitte.

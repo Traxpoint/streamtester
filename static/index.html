@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamTest</title>
+<link rel="icon" href="static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header>
+  <img src="static/icon.svg" alt="" width="28" height="28">
+  <strong>StreamTest</strong>
+  <span id="version" class="muted"></span>
+  <span class="spacer"></span>
+  <button id="lang" type="button"></button>
+  <button id="btn-pw" type="button" data-t="changePw" hidden></button>
+  <button id="logout" type="button" data-t="logout" hidden></button>
+</header>
+
+<main id="login" class="narrow" hidden>
+  <h1 data-t="login"></h1>
+  <form id="f-login">
+    <label><span data-t="user"></span><input name="username" autocomplete="username" required></label>
+    <label><span data-t="password"></span><input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" role="alert"></p>
+    <button class="primary" data-t="login"></button>
+  </form>
+</main>
+
+<main id="pwchange" class="narrow" hidden>
+  <h1 data-t="changePw"></h1>
+  <p id="pw-why" data-t="mustChange"></p>
+  <form id="f-pw">
+    <label><span data-t="oldPw"></span><input name="old" type="password" autocomplete="current-password" required></label>
+    <label><span data-t="newPw"></span><input name="new" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label><span data-t="repeatPw"></span><input name="again" type="password" autocomplete="new-password" minlength="8" required></label>
+    <p class="err" role="alert"></p>
+    <button class="primary" data-t="save"></button>
+    <button type="button" id="pw-cancel" data-t="cancel" hidden></button>
+  </form>
+</main>
+
+<main id="app" hidden>
+  <div class="head">
+    <div>
+      <h1 data-t="title"></h1>
+      <p class="muted"><span data-t="subject"></span> <span id="analyzer"></span></p>
+    </div>
+    <span class="spacer"></span>
+    <label class="inline"><span data-t="run"></span> <select id="runs"></select></label>
+    <a id="csv" class="button" download data-t="csv"></a>
+    <button id="start" class="primary" type="button" data-t="start"></button>
+  </div>
+  <p id="missing" class="note" hidden></p>
+  <p id="error" class="err" role="alert"></p>
+  <div id="progress" hidden><progress max="1" value="0"></progress> <span></span></div>
+  <div id="summary" aria-live="polite"></div>
+  <div class="filters">
+    <input id="q" type="search" data-ph="search">
+    <select id="area"></select>
+    <select id="verdict"></select>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th data-t="format"></th><th data-t="result"></th><th data-t="detected"></th><th class="num" data-t="time"></th><th data-t="origin"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<script src="static/i18n.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

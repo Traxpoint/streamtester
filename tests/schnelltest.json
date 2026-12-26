@@ -1,0 +1,1397 @@
+[
+ {
+  "id": "h261",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "H.261",
+  "datei": "01_Video/H.261/bear.h261",
+  "video": [
+   "h261"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear.h261",
+  "sha256": "bd4a183277ba19fb349e5b34f501c6d2af436d305bbcad4fac0c4113e1a80bfd",
+  "groesse": 91987
+ },
+ {
+  "id": "h263",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "H.263",
+  "datei": "01_Video/H.263/bbb_176x144_128kbps_15fps_h263.3gp",
+  "video": [
+   "h263"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/3gp/bbb_176x144_128kbps_15fps_h263.3gp",
+  "sha256": "a806ac1750d46955d7486a5f350ed17d9b113338c942f1f6f0c49ae32e44a027",
+  "groesse": 51109
+ },
+ {
+  "id": "mjpeg",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "Motion JPEG",
+  "datei": "01_Video/Motion_JPEG/mjpeg_field_order.avi",
+  "video": [
+   "mjpeg"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/mjpeg/mjpeg_field_order.avi",
+  "sha256": "ce3e326dc7ce75311b20d85b27ab333986cd27a7f9686887019f40abf8136aaf",
+  "groesse": 725126
+ },
+ {
+  "id": "mxpeg",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "MxPEG (Mobotix)",
+  "datei": "01_Video/Ueberwachung_MxPEG/m1.mxg",
+  "video": [
+   "mxpeg"
+  ],
+  "audio": [
+   "pcmalaw"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/mxpeg/m1.mxg",
+  "sha256": "7d688df6374dd4e203d0718ba2fea6dfb5ecef8f138274959dbb126b86b1ccd8",
+  "groesse": 630336
+ },
+ {
+  "id": "mpeg1",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "MPEG-1 Video",
+  "datei": "01_Video/MPEG-1/full_pel.m1v",
+  "video": [
+   "mpeg1video"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/mpeg1/full_pel.m1v",
+  "sha256": "d502ebb19dc1bd4e8e994010187b2db84b9d946765d8049a2dba2c61d0c50c05",
+  "groesse": 23333
+ },
+ {
+  "id": "mpeg2",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "MPEG-2 / H.262 in TS",
+  "datei": "01_Video/MPEG-2_H.262/sample_h262_mpeg_audio.ts",
+  "video": [
+   "mpeg2video"
+  ],
+  "audio": [
+   "mp2"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/ts/sample_h262_mpeg_audio.ts",
+  "sha256": "0f115bb10ec2ba96ac4049f668d6216ecf13137c2ee9ca483c1c7044955f7756",
+  "groesse": 54520
+ },
+ {
+  "id": "mpeg4",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "MPEG-4 Part 2",
+  "datei": "01_Video/MPEG-4_Part2/bbb_176x144_192kbps_15fps_mpeg4.mp4",
+  "video": [
+   "mpeg4"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/mp4/bbb_176x144_192kbps_15fps_mpeg4.mp4",
+  "sha256": "68df0689fb8e17c51bbb398d8bd55c2ce2c2dab94868af8f9f5c07ef4d8ec47d",
+  "groesse": 46621
+ },
+ {
+  "id": "h264",
+  "bereiche": [
+   "broadcast",
+   "proav",
+   "ueberwachung",
+   "streaming"
+  ],
+  "titel": "H.264 / AVC",
+  "datei": "01_Video/H.264_AVC/Profile/bear-1280x720.mp4",
+  "video": [
+   "h264"
+  ],
+  "audio": [
+   "aac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-1280x720.mp4",
+  "sha256": "bcb75d3db0a1a5056f4cd5c770ceccdb4cae920f21abb8139b29cd9ad39e3857",
+  "groesse": 715963
+ },
+ {
+  "id": "h264-10",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "H.264 High 10",
+  "datei": "01_Video/H.264_AVC/Profile/bear-320x180-hi10p.mp4",
+  "video": [
+   "h264"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-320x180-hi10p.mp4",
+  "sha256": "04ff92825f6c903e0bc1c662e38f45f9cc50177b7bc82c0e1aacca4ec5dd5610",
+  "groesse": 157833
+ },
+ {
+  "id": "h265",
+  "bereiche": [
+   "broadcast",
+   "proav",
+   "ueberwachung",
+   "streaming"
+  ],
+  "titel": "H.265 / HEVC",
+  "datei": "01_Video/H.265_HEVC/bear-1280x720-hevc.mp4",
+  "video": [
+   "hevc"
+  ],
+  "audio": [
+   "aac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-1280x720-hevc.mp4",
+  "sha256": "7420b22867567661cc1e76223d45453825c3ae787fbda615d85ae69dd3138226",
+  "groesse": 354518
+ },
+ {
+  "id": "h265-422",
+  "bereiche": [
+   "broadcast",
+   "proav"
+  ],
+  "titel": "HEVC 4:2:2 10 Bit",
+  "datei": "01_Video/H.265_HEVC/quick-brown-fox-1280x720-hevc-rext-10bit-422-no-audio.mp4",
+  "video": [
+   "hevc"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/quick-brown-fox-1280x720-hevc-rext-10bit-422-no-audio.mp4",
+  "sha256": "dd1dd102e7712bcb6975b6ec7bf1dd3d0c6a9c0cfdbac7be30ea99f8a4bce832",
+  "groesse": 272811
+ },
+ {
+  "id": "h266",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "H.266 / VVC, Rohdaten",
+  "datei": "01_Video/H.266_VVC/bear_180p.vvc",
+  "video": [
+   "vvc",
+   "h266"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear_180p.vvc",
+  "sha256": "e7e1354421d0ce201fc56d64d3ac811adc88644c9889eb40d1f2ebf60b6344ba",
+  "groesse": 112475
+ },
+ {
+  "id": "vp8",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "VP8",
+  "datei": "01_Video/VP8/vp80-00-comprehensive-001.ivf",
+  "video": [
+   "vp8"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "offiziell",
+  "quelle": "webmproject/vp8-test-vectors",
+  "lizenz": "WebM-Projekt (BSD)",
+  "url": "https://github.com/webmproject/vp8-test-vectors/blob/8afcf0579a9d5221ff892dd197af21ac3d56962d/vp80-00-comprehensive-001.ivf",
+  "sha256": "e01278ada71e61d4b6f7b7d6ec1ebf8317d12501400b0ceff639e02d3ce7ccb5",
+  "groesse": 15850
+ },
+ {
+  "id": "vp9",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "VP9",
+  "datei": "01_Video/VP9/bear-vp9.webm",
+  "video": [
+   "vp9"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-vp9.webm",
+  "sha256": "7cd68c55f4bb47a2df22a85fac9e8b942cbbba24286c037048131944eb0a09eb",
+  "groesse": 67504
+ },
+ {
+  "id": "av1",
+  "bereiche": [
+   "streaming",
+   "proav"
+  ],
+  "titel": "AV1",
+  "datei": "01_Video/AV1/bear-av1.mp4",
+  "video": [
+   "av1"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-av1.mp4",
+  "sha256": "2081972026e679775013102a63280331d8fae236dc8efef4ce4878a822cf4501",
+  "groesse": 24355
+ },
+ {
+  "id": "av1-film",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "AV1 mit Filmkorn",
+  "datei": "01_Video/AV1/AOM-Testvektoren/av1-film_grain.ivf",
+  "video": [
+   "av1"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "Kopie offizieller Datei",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/av1-film_grain.ivf",
+  "sha256": "ba3edd82a58414f009e1c821b947ec8de4e0420f33803ca7bfea39af6aeea155",
+  "groesse": 28634
+ },
+ {
+  "id": "apv",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "APV",
+  "datei": "01_Video/APV/qp_F.apv",
+  "video": [
+   "apv"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "offiziell",
+  "quelle": "AcademySoftwareFoundation/openapv",
+  "lizenz": "BSD-3-Clause",
+  "url": "https://github.com/AcademySoftwareFoundation/openapv/blob/c1d5c27c43b38345d9caa4fab23fb77384ec5179/test/bitstream/qp_F.apv",
+  "sha256": "f32ecf1afde7c8aaa7ee02c9e8249347d8ff07001225bdf54bff8d7f45ce20dc",
+  "groesse": 20164
+ },
+ {
+  "id": "hdr10",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "HDR10",
+  "datei": "01_Video/HDR/HDR10/bear-1280x720-hevc-10bit-hdr10.mp4",
+  "video": [
+   "hevc"
+  ],
+  "audio": [
+   "aac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-1280x720-hevc-10bit-hdr10.mp4",
+  "sha256": "49b960ac28ae13153ba8e62e3fceb50408564c21f25fc38936e7c8a06b61f2db",
+  "groesse": 319643
+ },
+ {
+  "id": "hlg",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "HLG",
+  "datei": "01_Video/HDR/HLG/hlg10-color-test.mp4",
+  "video": [
+   "hevc"
+  ],
+  "audio": [
+   "aac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/mp4/hlg10-color-test.mp4",
+  "sha256": "0c8122c8d6ff3ee2ca2df86ae94f10152a16615270645d759af3dbc52c10608d",
+  "groesse": 341381
+ },
+ {
+  "id": "hdr10plus",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "HDR10+",
+  "datei": "01_Video/HDR/HDR10plus/regular.hevc",
+  "video": [
+   "hevc"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "quietvoid/hdr10plus_tool",
+  "lizenz": "MIT",
+  "url": "https://github.com/quietvoid/hdr10plus_tool/blob/1fd993663e5a159db2db4f54014370c5f6ae6c7f/assets/hevc_tests/regular.hevc",
+  "sha256": "592926ff989d5299072d4080066d9599223f4bcf2f12e32d67304b895bc38e43",
+  "groesse": 32661
+ },
+ {
+  "id": "dovi",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "Dolby Vision Profil 5",
+  "datei": "01_Video/HDR/Dolby_Vision/glass-blowing2-dolby-vision-profile-5-frag.mp4",
+  "video": [
+   "hevc"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/glass-blowing2-dolby-vision-profile-5-frag.mp4",
+  "sha256": "d21fc3938a813b6ce25efe890074b23d966a5828c9a3d33de7e8591a25dd2036",
+  "groesse": 4537752
+ },
+ {
+  "id": "j2k",
+  "bereiche": [
+   "broadcast",
+   "proav"
+  ],
+  "titel": "JPEG 2000",
+  "datei": "01_Video/JPEG_2000/Konformitaet_ISO-15444-4/p0_01.j2k",
+  "video": [
+   "jpeg2000"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "Kopie offizieller Datei",
+  "quelle": "uclouvain/openjpeg-data",
+  "lizenz": "Nur zu JPEG-2000-Konformitätstests, siehe COPYRIGHT",
+  "url": "https://github.com/uclouvain/openjpeg-data/blob/39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_01.j2k",
+  "sha256": "a61ea8d21ad0f7f9b76796e0f841c3e125240f83e308e3b8d626f4356b9a1113",
+  "groesse": 7390
+ },
+ {
+  "id": "htj2k",
+  "bereiche": [
+   "broadcast",
+   "proav"
+  ],
+  "titel": "JPEG 2000 High Throughput",
+  "datei": "01_Video/JPEG_2000/HTJ2K/Bretagne1_ht.j2k",
+  "video": [
+   "jpeg2000"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "uclouvain/openjpeg-data",
+  "lizenz": "Nur zu JPEG-2000-Konformitätstests, siehe COPYRIGHT",
+  "url": "https://github.com/uclouvain/openjpeg-data/blob/39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/htj2k/Bretagne1_ht.j2k",
+  "sha256": "fa82708024118771d58d90231e406ec40ad3eedf623927697c3659c123d89ec4",
+  "groesse": 392635
+ },
+ {
+  "id": "jxs",
+  "bereiche": [
+   "broadcast",
+   "proav"
+  ],
+  "titel": "JPEG XS",
+  "datei": "01_Video/JPEG_XS/Blender_Sequence_FullHD_1920x1080_8b_422_00000.jxs",
+  "video": [
+   "jpegxs"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "bbc/bmx",
+  "lizenz": "BSD-3-Clause (BBC)",
+  "url": "https://github.com/bbc/bmx/blob/278a9027580ea5f4a27d5d5040d5dc208c6ef538/test/jpegxs/Blender_Sequence_FullHD_1920x1080_8b_422_00000.jxs",
+  "sha256": "1ffc233eaf86b17af578ee15075857cc151d994759d2c48cae4d422622ea26b2",
+  "groesse": 777600
+ },
+ {
+  "id": "speedhq",
+  "bereiche": [
+   "proav"
+  ],
+  "titel": "SpeedHQ (NDI-Codec), Rohdaten",
+  "datei": "01_Video/SpeedHQ_NDI-Codec/progressive.shq2",
+  "video": [
+   "speedhq"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/speedhq/progressive.shq2",
+  "sha256": "6959cb7c34280aa198bcacd9193ba1f14b765b6cc81f53d4e57cc0c065825887",
+  "groesse": 8381
+ },
+ {
+  "id": "prores",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "Apple ProRes 422",
+  "datei": "01_Video/Apple_ProRes/Sequence_1-Apple_ProRes_422.mov",
+  "video": [
+   "prores"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/prores/Sequence_1-Apple_ProRes_422.mov",
+  "sha256": "2806dc524e74955cd93f06ac10707462739127e003c80721a49f6278e34b4393",
+  "groesse": 165179
+ },
+ {
+  "id": "dnxhd",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "DNxHD / VC-3",
+  "datei": "01_Video/DNxHD_DNxHR_VC-3/dnxhd100_cid1260.mov",
+  "video": [
+   "dnxhd"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/dnxhd/dnxhd100_cid1260.mov",
+  "sha256": "e0f38194b223b85264c2bfb95ab72cb839229803bce11a59f37166e63b5c3a9a",
+  "groesse": 418763
+ },
+ {
+  "id": "cineform",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "CineForm / VC-5",
+  "datei": "01_Video/CineForm/cfhd_422.avi",
+  "video": [
+   "cfhd"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/cfhd/cfhd_422.avi",
+  "sha256": "d9e53db90281ba43a9f9d701c6530be4cd7a35242d0eef3cdd23317bcda85506",
+  "groesse": 546516
+ },
+ {
+  "id": "hap",
+  "bereiche": [
+   "proav"
+  ],
+  "titel": "HAP",
+  "datei": "01_Video/HAP/hap1.mov",
+  "video": [
+   "hap"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/hap/hap1.mov",
+  "sha256": "f25aa154610f99fefc3358881d07d2e4f9c2f4880518dc32d95c9bc731031adc",
+  "groesse": 145652
+ },
+ {
+  "id": "notchlc",
+  "bereiche": [
+   "proav"
+  ],
+  "titel": "NotchLC",
+  "datei": "01_Video/NotchLC/alpha-ramp-500x300.mov",
+  "video": [
+   "notchlc"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/notchlc/alpha-ramp-500x300.mov",
+  "sha256": "a88ce334ae557a492864702d7af3b61a09064c2afb08f931669d02883ff571ec",
+  "groesse": 23206
+ },
+ {
+  "id": "vc1",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "VC-1",
+  "datei": "01_Video/VC-1_SMPTE_421M/SA00040.vc1",
+  "video": [
+   "vc1"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "Kopie offizieller Datei",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/vc1/SA00040.vc1",
+  "sha256": "898035e63cfe0ddb1cc2c8749d7dafdfcc1b12fe5dac7e5b65941e6c4e41c860",
+  "groesse": 24097
+ },
+ {
+  "id": "vc2",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "VC-2 / Dirac",
+  "datei": "01_Video/Dirac_VC-2/vts.profile-main.drc",
+  "video": [
+   "dirac"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/dirac/vts.profile-main.drc",
+  "sha256": "6f8bf6af2a79f12f163fdfb831109c18da30ce7edd215d5983b807a2bef4d3de",
+  "groesse": 92249
+ },
+ {
+  "id": "dvcpro",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "DVCPRO HD",
+  "datei": "01_Video/DVCPRO_HD/dvcprohd_1080i50.mov",
+  "video": [
+   "dvvideo"
+  ],
+  "audio": [],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/dv/dvcprohd_1080i50.mov",
+  "sha256": "5da9c09316148a2a0d420c682fe4e7ce482fb39df58d71e589ca40c9b26946ae",
+  "groesse": 582360
+ },
+ {
+  "id": "v210",
+  "bereiche": [
+   "broadcast",
+   "proav"
+  ],
+  "titel": "Unkomprimiert 10 Bit (v210)",
+  "datei": "01_Video/Unkomprimiert_v210_v410/v210_720p-partial.avi",
+  "video": [
+   "v210"
+  ],
+  "audio": [
+   "pcms16le"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/v210/v210_720p-partial.avi",
+  "sha256": "44ed2e892b619a77185c8106ba42a83f02f5453774eec8fea7d3853b56429944",
+  "groesse": 3145728
+ },
+ {
+  "id": "theora",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "Theora",
+  "datei": "01_Video/Theora/bear.ogv",
+  "video": [
+   "theora"
+  ],
+  "audio": [
+   "vorbis"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/ogg/bear.ogv",
+  "sha256": "c6281b645fc9ddcba7ecc8eb16c525758cec498de9645a5e6be44f6a8962ce57",
+  "groesse": 59943
+ },
+ {
+  "id": "aac",
+  "bereiche": [
+   "broadcast",
+   "proav",
+   "ueberwachung",
+   "streaming"
+  ],
+  "titel": "AAC-LC",
+  "datei": "02_Audio/AAC/bear-audio-lc-aac.aac",
+  "video": [],
+  "audio": [
+   "aac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-audio-lc-aac.aac",
+  "sha256": "4d820c54c41d850fd72d4b81780fc0e007a938643181e26dacbb5da0f6d569c7",
+  "groesse": 48780
+ },
+ {
+  "id": "heaac",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "HE-AAC v2",
+  "datei": "02_Audio/AAC/bear-audio-implicit-he-aac-v2.aac",
+  "video": [],
+  "audio": [
+   "aac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-audio-implicit-he-aac-v2.aac",
+  "sha256": "7808edff0b8cb27e9994fba9c0a55a240a557541825f4bea1535baf9c6b9b554",
+  "groesse": 23211
+ },
+ {
+  "id": "xheaac",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "xHE-AAC / USAC",
+  "datei": "02_Audio/xHE-AAC_USAC/noise-xhe-aac.mp4",
+  "video": [],
+  "audio": [
+   "aac",
+   "usac",
+   "xheaac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/noise-xhe-aac.mp4",
+  "sha256": "9d9ae293f25c5a622b014e08251795296fa0dc0c25a5256b9412c36309f1f742",
+  "groesse": 14919
+ },
+ {
+  "id": "mp3",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "MP3",
+  "datei": "02_Audio/MP3_MP2/bear-audio-10s-CBR-has-TOC.mp3",
+  "video": [],
+  "audio": [
+   "mp3"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-audio-10s-CBR-has-TOC.mp3",
+  "sha256": "e3f63b4f855e3be23f5c1715d386078bb1fff68a31d9f656ede8ab994be32110",
+  "groesse": 160541
+ },
+ {
+  "id": "ac3",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "Dolby Digital (AC-3)",
+  "datei": "02_Audio/Dolby_Digital_AC-3/bear.ac3",
+  "video": [],
+  "audio": [
+   "ac3"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear.ac3",
+  "sha256": "9d947895e877ab3ab33fcef87df08368129a5bb7cef907c045b27ed7e47cea84",
+  "groesse": 25076
+ },
+ {
+  "id": "eac3",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "Dolby Digital Plus (E-AC-3)",
+  "datei": "02_Audio/Dolby_Digital_Plus_E-AC-3/bear.eac3",
+  "video": [],
+  "audio": [
+   "eac3"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear.eac3",
+  "sha256": "2ba018f0d076c9a1e6e6a0981a2b13dbb684820b31f22c66ebb73412cd10e94f",
+  "groesse": 26122
+ },
+ {
+  "id": "atmos",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "Dolby Atmos in E-AC-3",
+  "datei": "02_Audio/Dolby_Atmos_E-AC-3_JOC/sample_eac3joc.ec3",
+  "video": [],
+  "audio": [
+   "eac3"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/ts/sample_eac3joc.ec3",
+  "sha256": "32fdd125ed45e6a34e2684e2cb9e81c0612113413a6d4aceac018b815d512edc",
+  "groesse": 163840
+ },
+ {
+  "id": "ac4",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "Dolby AC-4",
+  "datei": "02_Audio/Dolby_AC-4/ac4-channel-based-coding.ac4",
+  "video": [],
+  "audio": [
+   "ac4"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/ac4-channel-based-coding.ac4",
+  "sha256": "dd8139c37d749e3178dece55f37ad6c400abb1131b3fbcab753c7b56c7ad4477",
+  "groesse": 138694
+ },
+ {
+  "id": "truehd",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "Dolby TrueHD",
+  "datei": "02_Audio/Dolby_TrueHD/sample_dthd.mp4",
+  "video": [],
+  "audio": [
+   "truehd"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/mp4/sample_dthd.mp4",
+  "sha256": "554d59072c039e880e995b9568390b664323c906ddc835030d4c51f88e1b6877",
+  "groesse": 98103
+ },
+ {
+  "id": "dolbye",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "Dolby E (SMPTE 337M)",
+  "datei": "02_Audio/Dolby_E/16-11.dolby_e.raw",
+  "video": [],
+  "audio": [
+   "dolbye"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/dolby_e/16-11",
+  "sha256": "6a746117b5c1af15d90c65e27f37f838dbbb65291b05527f8dd5782aca850e83",
+  "groesse": 1967460
+ },
+ {
+  "id": "s302m",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "SMPTE 302M in TS",
+  "datei": "02_Audio/SMPTE_302M_Dolby_E_in_TS/s302_20bits_DolbyE_16bits.ts",
+  "video": [],
+  "audio": [
+   "s302m"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/s302m/s302_20bits_DolbyE_16bits.ts",
+  "sha256": "5147c1b2a7ed523a786bdb9ec99c081876ff0d8fa17be84ebe4321fbd1897da8",
+  "groesse": 106972
+ },
+ {
+  "id": "dts",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "DTS",
+  "datei": "02_Audio/DTS/bear_dtsc.mp4",
+  "video": [],
+  "audio": [
+   "dts"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear_dtsc.mp4",
+  "sha256": "c36c18925a30710974692ccb339874be9391162053039edb3f4a1a987ce26ffc",
+  "groesse": 711
+ },
+ {
+  "id": "dtshd",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "DTS-HD MA",
+  "datei": "02_Audio/DTS/sample_dts_hd_ma.mp4",
+  "video": [],
+  "audio": [
+   "dts"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/mp4/sample_dts_hd_ma.mp4",
+  "sha256": "7968430b42c910cdb36b97c9893fa6fd90a23a4202088dac4dddd3c0c3f53efd",
+  "groesse": 201034
+ },
+ {
+  "id": "mpegh",
+  "bereiche": [
+   "broadcast",
+   "streaming"
+  ],
+  "titel": "MPEG-H 3D Audio",
+  "datei": "02_Audio/MPEG-H_3D_Audio/Kanalkonfigurationen/mpegh_cicp_06_baseline_32kbps.mp4",
+  "video": [],
+  "audio": [
+   "mpegh3daudio"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "offiziell",
+  "quelle": "Fraunhofer-IIS/mpegh-test-content",
+  "lizenz": "CC BY-NC-ND 4.0",
+  "url": "https://github.com/Fraunhofer-IIS/mpegh-test-content/blob/405e2ef0366e837ca8ebf5a20b4b9863861d9a96/transport_layer_test_content/CICP_06/mp4/baseline/32kbps/mpegh_cicp_06_baseline_32kbps.mp4",
+  "sha256": "3000471e45f7f87add522db48667441d0d89aa3164e692c7d14e2a3594274172",
+  "groesse": 15656
+ },
+ {
+  "id": "iamf",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "IAMF",
+  "datei": "02_Audio/IAMF/test_000003_s.mp4",
+  "video": [],
+  "audio": [
+   "iamf",
+   "opus",
+   "aaclc",
+   "aac",
+   "flac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "offiziell",
+  "quelle": "AOMediaCodec/libiamf",
+  "lizenz": "AOM/BSD-3-Clause-Clear",
+  "url": "https://github.com/AOMediaCodec/libiamf/blob/67eaf127c78e4ca02f84c187a1511e731a459ad4/tests/test_000003_s.mp4",
+  "sha256": "00382e5fb8bf106b933a4800a21ed861633c08280f961adfaa2e220a75d3eece",
+  "groesse": 33440
+ },
+ {
+  "id": "iamf-obu",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "IAMF, Rohdaten",
+  "datei": "02_Audio/IAMF/test_000003.iamf",
+  "video": [],
+  "audio": [
+   "iamf",
+   "opus",
+   "aac",
+   "flac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "offiziell",
+  "quelle": "AOMediaCodec/libiamf",
+  "lizenz": "AOM/BSD-3-Clause-Clear",
+  "url": "https://github.com/AOMediaCodec/libiamf/blob/67eaf127c78e4ca02f84c187a1511e731a459ad4/tests/test_000003.iamf",
+  "sha256": "6f455cca4198118da2eafcc8212edd46f7ec9d5a88ca189429582ea554b5cc0f",
+  "groesse": 32567
+ },
+ {
+  "id": "opus",
+  "bereiche": [
+   "proav",
+   "ueberwachung",
+   "streaming"
+  ],
+  "titel": "Opus",
+  "datei": "02_Audio/Opus/bear-opus.ogg",
+  "video": [],
+  "audio": [
+   "opus"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-opus.ogg",
+  "sha256": "c074407b7126060972b5e9eb4081e04e35c88857d7125151cbb9e5d9a1191dae",
+  "groesse": 22397
+ },
+ {
+  "id": "vorbis",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "Vorbis",
+  "datei": "02_Audio/Vorbis/9ch.ogg",
+  "video": [],
+  "audio": [
+   "vorbis"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/9ch.ogg",
+  "sha256": "a7b04eba1fa3699384d7183e01d7cf7218f20496b52a22a346c6daaf609c50bf",
+  "groesse": 12114
+ },
+ {
+  "id": "flac",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "FLAC",
+  "datei": "02_Audio/FLAC/subset/41 - 6 channels (5.1).flac",
+  "video": [],
+  "audio": [
+   "flac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "offiziell",
+  "quelle": "ietf-wg-cellar/flac-test-files",
+  "lizenz": "CC0 1.0",
+  "url": "https://github.com/ietf-wg-cellar/flac-test-files/blob/aa7b0c6cf32994c106ae517a08134c28a96ff5b2/subset/41%20-%206%20channels%20%285.1%29.flac",
+  "sha256": "c12650fda54a384abf017d4b931491de043eaa7a815ae74c7a9b49d4087d6193",
+  "groesse": 171527
+ },
+ {
+  "id": "alac",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "ALAC",
+  "datei": "02_Audio/ALAC/sample_alac.mp4",
+  "video": [],
+  "audio": [
+   "alac"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/mp4/sample_alac.mp4",
+  "sha256": "db8755b5b4d866b9776b69a8db21bdc312656d9478428a0bea5095577c874065",
+  "groesse": 65912
+ },
+ {
+  "id": "amr",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "AMR-NB",
+  "datei": "02_Audio/AMR/sample_nb.amr",
+  "video": [],
+  "audio": [
+   "amrnb"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/amr/sample_nb.amr",
+  "sha256": "04988cb21a65d42857747e3d3c770da57d3319e9da34e3e2d57db015014ad4e9",
+  "groesse": 2840
+ },
+ {
+  "id": "g711",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "G.711 A-law in WAV",
+  "datei": "02_Audio/PCM/bear_alaw.wav",
+  "video": [],
+  "audio": [
+   "pcmalaw"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear_alaw.wav",
+  "sha256": "4106501ace6376e5baa24d32613447eff2656b144b527cc920e2b05f1f71ffc7",
+  "groesse": 8591
+ },
+ {
+  "id": "g711u",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "G.711 µ-law in WAV",
+  "datei": "02_Audio/PCM/bear_mulaw.wav",
+  "video": [],
+  "audio": [
+   "pcmmulaw"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear_mulaw.wav",
+  "sha256": "6a60057c95565571e0f6df8c7a8e60967de0f3b8d194169239a1cf4e55551ae5",
+  "groesse": 8591
+ },
+ {
+  "id": "g722",
+  "bereiche": [
+   "proav",
+   "ueberwachung"
+  ],
+  "titel": "G.722",
+  "datei": "02_Audio/G.722/conf-adminmenu-162.g722",
+  "video": [],
+  "audio": [
+   "adpcmg722"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/g722/conf-adminmenu-162.g722",
+  "sha256": "960ac679979b1bb41ea1d4057a489ad7a3fd2cb3c76756bcb08b413143efc5c1",
+  "groesse": 170326
+ },
+ {
+  "id": "g723",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "G.723.1",
+  "datei": "02_Audio/G.723.1/overd63p.tco",
+  "video": [],
+  "audio": [
+   "g7231"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/g723_1/overd63p.tco",
+  "sha256": "d97ac34d1b66784966d9c5cc29786cdb24cc6b9a73d5f5b45ff648af9824fb19",
+  "groesse": 792
+ },
+ {
+  "id": "gsm",
+  "bereiche": [
+   "ueberwachung"
+  ],
+  "titel": "GSM",
+  "datei": "02_Audio/GSM/sample-gsm-8000.mov",
+  "video": [],
+  "audio": [
+   "gsm"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/gsm/sample-gsm-8000.mov",
+  "sha256": "9f683677fad7617bd90d2398e2ec4662edcf6619e19d6244cfd890c304f36201",
+  "groesse": 467785
+ },
+ {
+  "id": "pcm192",
+  "bereiche": [
+   "broadcast",
+   "proav"
+  ],
+  "titel": "PCM 192 kHz",
+  "datei": "02_Audio/PCM/bear_192kHz.wav",
+  "video": [],
+  "audio": [
+   "pcms16le",
+   "pcms24le",
+   "pcmf32le"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "chromium/chromium",
+  "lizenz": "BSD-3-Clause (Chromium)",
+  "url": "https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear_192kHz.wav",
+  "sha256": "331dfba7433349c3dd9a27359a47fc7f16639723695fe435e88c44fcac7e273d",
+  "groesse": 820418
+ },
+ {
+  "id": "adm",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "ADM / BW64",
+  "datei": "02_Audio/ADM_BW64/adm_1.wav",
+  "video": [],
+  "audio": [
+   "pcms24le",
+   "pcms16le"
+  ],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "bbc/bmx",
+  "lizenz": "BSD-3-Clause (BBC)",
+  "url": "https://github.com/bbc/bmx/blob/278a9027580ea5f4a27d5d5040d5dc208c6ef538/test/wave_adm/adm_1.wav",
+  "sha256": "6647e97e052ca2b9e60fc3cd30294e0e826d2d606e1c2ab1c9946aacf3f9715e",
+  "groesse": 25058
+ },
+ {
+  "id": "ts-h264",
+  "bereiche": [
+   "broadcast",
+   "proav",
+   "ueberwachung"
+  ],
+  "titel": "MPEG-TS mit H.264",
+  "datei": "03_Container/MPEG-TS/sample_h264.ts",
+  "video": [
+   "h264"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/ts/sample_h264.ts",
+  "sha256": "ba13e872dc7b002cc609873f80f1e0617a80a0b0febf9ec172fe55ddfb1ce259",
+  "groesse": 48880
+ },
+ {
+  "id": "ts-scte35",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "MPEG-TS mit SCTE-35",
+  "datei": "03_Container/MPEG-TS/sample_scte35.ts",
+  "video": [
+   "mpeg2video"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "androidx/media",
+  "lizenz": "Apache-2.0",
+  "url": "https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/ts/sample_scte35.ts",
+  "sha256": "6154227e32a2135d72c3500524246f53ebbad268c425a1490c889e45877346c1",
+  "groesse": 54896
+ },
+ {
+  "id": "mp4-frag",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "MP4, fragmentiert",
+  "datei": "03_Container/MP4_ISOBMFF/10_fragments.mp4",
+  "video": [
+   "h264",
+   "mpeg4"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "offiziell",
+  "quelle": "MPEGGroup/FileFormatConformance",
+  "lizenz": "Clear BSD",
+  "url": "https://github.com/MPEGGroup/FileFormatConformance/blob/767a5bcb9fa4841d1b3bb0ca112a6e7d4c6bf067/data/file_features/published/isobmff/10_fragments.mp4",
+  "sha256": "a8a59ae73098ab6235f5aa982f68904b20a8c7d94213c306377e6d12227c697d",
+  "groesse": 200290
+ },
+ {
+  "id": "mkv",
+  "bereiche": [
+   "streaming"
+  ],
+  "titel": "Matroska",
+  "datei": "03_Container/Matroska/test1.mkv",
+  "video": [
+   "mpeg4",
+   "msmpeg4v2"
+  ],
+  "audio": [
+   "mp3"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "offiziell",
+  "quelle": "Matroska-Org/matroska-test-files",
+  "lizenz": "siehe Repository",
+  "url": "https://github.com/Matroska-Org/matroska-test-files/blob/e6965e5ca666322ed93e2748a10a4f132309e005/test_files/test1.mkv",
+  "sha256": "0996a309ff2095910b9d30d5253b044d637154297ddf7d0bda7f3adedf5addc1",
+  "groesse": 23339337
+ },
+ {
+  "id": "mxf-xdcam",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "MXF, XDCAM",
+  "datei": "03_Container/MXF_IMF/Broadcast-MXF/omneon_8.3.0.0_xdcam_startc_footer.mxf",
+  "video": [
+   "mpeg2video"
+  ],
+  "audio": [
+   "pcms24le"
+  ],
+  "mitgeliefert": false,
+  "herkunft": "inoffiziell",
+  "quelle": "FFmpeg FATE-Suite",
+  "lizenz": "FFmpeg-Testarchiv, keine Einzellizenz angegeben",
+  "url": "https://fate-suite.ffmpeg.org/mxf/omneon_8.3.0.0_xdcam_startc_footer.mxf",
+  "sha256": "adf42307f23eda78b4986ddb73cddfae5db738fb4c35e6e9ed2fded4bc119ba4",
+  "groesse": 5343804
+ },
+ {
+  "id": "mxf-d10",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "MXF, D-10",
+  "datei": "03_Container/MXF_IMF/D10/sample.mxf",
+  "video": [
+   "mpeg2video"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "inoffiziell",
+  "quelle": "bbc/bmx",
+  "lizenz": "BSD-3-Clause (BBC)",
+  "url": "https://github.com/bbc/bmx/blob/278a9027580ea5f4a27d5d5040d5dc208c6ef538/test/d10_qt_klv/sample.mxf",
+  "sha256": "28537d26691f1fcc897dc70305420a0502c4ab191186ba8b22921134dbc014e3",
+  "groesse": 555577
+ },
+ {
+  "id": "imf",
+  "bereiche": [
+   "broadcast"
+  ],
+  "titel": "IMF mit JPEG 2000",
+  "datei": "03_Container/MXF_IMF/IMF_Netflix-Photon/PHDR/VIDEO_23e9a145-f2da-4183-86b2-1c399db41afb.mxf",
+  "video": [
+   "jpeg2000"
+  ],
+  "audio": [],
+  "mitgeliefert": true,
+  "herkunft": "offiziell",
+  "quelle": "Netflix/photon",
+  "lizenz": "Apache-2.0 (Netflix)",
+  "url": "https://github.com/Netflix/photon/blob/054c696121a5e2da20b9add2c2f9b9925ca37d26/src/test/resources/TestIMP/PHDR/VIDEO_23e9a145-f2da-4183-86b2-1c399db41afb.mxf",
+  "sha256": "45fb3ebe5c04039a0425a9c26ef7a57ffdc96bda4629ca1393d53072007bbc6e",
+  "groesse": 4052278
+ }
+]
