@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 – 2026-12-26
+
+- Testdateien ohne freie Lizenz sind in Oberfläche und CSV mit ⚠ bzw. Lizenzstatus markiert.
+- Zwei Dateien mit ungeklärter Lizenz (VP8-Testvektor, Dolby-Vision-Ausschnitt) sind nicht mehr im Image; VP8 nutzt jetzt eine Chromium-Datei.
+- Neu: `scripts/lizenzen.py` für Lizenzstatus und Übersicht der Sammlung.
+
 ## 0.2.0 – 2026-12-26
 
 - **Stufe 2 (Volltest):** 983 Dateien. 812 mit Sollwerten für Auflösung, Bittiefe, Abtastrate, Kanäle und Variante (HDR10+, Dolby Vision, Atmos …), 171 fehlerhafte, verschlüsselte oder seltene Dateien als Robustheitstest.

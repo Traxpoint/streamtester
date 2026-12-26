@@ -61,6 +61,9 @@ pub struct Case {
     pub herkunft: String,
     pub quelle: String,
     pub lizenz: String,
+    /// "frei", "eingeschränkt" oder "ungeklärt" (scripts/lizenzen.py)
+    #[serde(default)]
+    pub lizenz_status: String,
     pub url: String,
     pub sha256: String,
     pub groesse: u64,
@@ -683,7 +686,7 @@ pub fn csv(run: &Run, cases: &[Case]) -> String {
         format!("\"{}\"", s.replace('"', "\"\""))
     };
     let mut o = String::from(
-        "\u{feff}Format;Ergebnis;Erkannt;Meldung;Dauer ms;Datei;Herkunft;Quelle;Lizenz\r\n",
+        "\u{feff}Format;Ergebnis;Erkannt;Meldung;Dauer ms;Datei;Herkunft;Quelle;Lizenz;Lizenzstatus\r\n",
     );
     for r in &run.ergebnisse {
         let Some(c) = cases.iter().find(|c| c.id == r.id) else {
@@ -700,6 +703,7 @@ pub fn csv(run: &Run, cases: &[Case]) -> String {
             f(&c.herkunft),
             f(&c.quelle),
             f(&c.lizenz),
+            f(&c.lizenz_status),
         ];
         o.push_str(&row.join(";"));
         o.push_str("\r\n");

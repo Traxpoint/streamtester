@@ -1,11 +1,11 @@
 {
   "name": "streamtest",
   "displayName": "StreamTest",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Testet den StreamAnalyzer in zwei Stufen: Schnelltest mit einer Datei je Video-, Audio- und Containerstandard, Volltest mit Sollwerten und fehlerhaften Dateien. Öffnet nur die eigenen Testdateien, keine Live-Quellen.",
   "license": "GPL-3.0-or-later",
   "architectures": ["amd64"],
-  "image": "streamtest:0.2.0",
+  "image": "streamtest:0.2.1",
   "command": ["serve"],
   "ports": [
     { "container": 8080, "protocol": "tcp", "description": "Weboberfläche (HTTPS; als App auf dem Align Controller HTTP hinter dessen Proxy)" }

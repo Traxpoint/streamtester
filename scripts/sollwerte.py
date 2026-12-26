@@ -16,7 +16,6 @@ import sys
 LIB = os.path.abspath(sys.argv[1])
 FFPROBE = sys.argv[2] if len(sys.argv) > 2 else "ffprobe"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FREI = ("BSD", "Apache", "CC0", "Clear BSD", "AOM/BSD", "WebM", "MIT")
 
 
 def norm(s):
@@ -118,14 +117,14 @@ with cf.ThreadPoolExecutor(os.cpu_count()) as ex:
 cases, report, single = [], [], 0
 for o, (v, a, soll, offen, einfach) in zip(src, found):
     robust = o["Testart"] != "Positivtest" or not (v or a)
-    frei = o["Lizenz"].startswith(FREI) and "siehe" not in o["Lizenz"] and os.path.exists(os.path.join(ROOT, "testdaten", o["Datei"]))
+    frei = o["Lizenz_Status"] == "frei" and os.path.exists(os.path.join(ROOT, "testdaten", o["Datei"]))
     cases.append({
         "id": "v" + o["SHA256"][:8] + format(len(cases), "x"),
         "bereiche": ["/".join(o["Kategorie"].split("/")[1:]).replace("_", " ")],
         "titel": o["Datei"].split("/")[-1], "datei": o["Datei"],
         "video": [] if robust or not v else [norm(v["codec_name"])],
         "audio": [] if robust or not a else [norm(a["codec_name"])],
-        "mitgeliefert": frei, "herkunft": o["Status"], "quelle": o["Quelle"], "lizenz": o["Lizenz"],
+        "mitgeliefert": frei, "herkunft": o["Status"], "quelle": o["Quelle"], "lizenz": o["Lizenz"], "lizenz_status": o["Lizenz_Status"],
         "url": o["URL"], "sha256": o["SHA256"], "groesse": o["Groesse_Byte"],
         "art": "robust" if robust else "positiv", "soll": {} if robust else soll,
     })

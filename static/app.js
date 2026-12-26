@@ -91,6 +91,7 @@ function draw() {
     if (stage === 2 && target(c)) seen.append(el('small', `${t('soll')}: ${target(c)}`));
     const file = el('td'); const a = el('a', c.datei.split('/').pop()); a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
     file.append(a, el('small', `${c.quelle}, ${c.lizenz}`));
+    if (c.lizenz_status !== 'frei') file.append(el('small', `⚠ ${t(c.lizenz_status)}`, 'lic'));
     tr.append(name, verdict, seen, el('td', r ? `${r.ms} ms` : '', 'num'), file);
     rows.push(tr);
   }

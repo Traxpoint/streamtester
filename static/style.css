@@ -40,6 +40,7 @@ th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom
 th { color: var(--muted); font-weight: 600; font-size: 13px; }
 td:nth-child(3) { min-width: 210px; }
 td small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+td small.lic { color: var(--warn); font-weight: 600; }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 a { color: var(--accent); }
 .v { font-weight: 600; white-space: nowrap; }

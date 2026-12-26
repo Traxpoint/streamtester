@@ -13,7 +13,7 @@ Mitgelieferte Dateien liegen im Container unter `/opt/streamtest/testdaten` und 
 | [01_Video/H.265_HEVC/bear-1280x720-hevc.mp4](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-1280x720-hevc.mp4) | chromium/chromium | BSD-3-Clause (Chromium) |
 | [01_Video/H.265_HEVC/quick-brown-fox-1280x720-hevc-rext-10bit-422-no-audio.mp4](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/quick-brown-fox-1280x720-hevc-rext-10bit-422-no-audio.mp4) | chromium/chromium | BSD-3-Clause (Chromium) |
 | [01_Video/H.266_VVC/bear_180p.vvc](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear_180p.vvc) | chromium/chromium | BSD-3-Clause (Chromium) |
-| [01_Video/VP8/vp80-00-comprehensive-001.ivf](https://github.com/webmproject/vp8-test-vectors/blob/8afcf0579a9d5221ff892dd197af21ac3d56962d/vp80-00-comprehensive-001.ivf) | webmproject/vp8-test-vectors | WebM-Projekt (BSD) |
+| [01_Video/VP8/bear-320x240.webm](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-320x240.webm) | chromium/chromium | BSD-3-Clause (Chromium) |
 | [01_Video/VP9/bear-vp9.webm](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-vp9.webm) | chromium/chromium | BSD-3-Clause (Chromium) |
 | [01_Video/AV1/bear-av1.mp4](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-av1.mp4) | chromium/chromium | BSD-3-Clause (Chromium) |
 | [01_Video/AV1/AOM-Testvektoren/av1-film_grain.ivf](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/av1-film_grain.ivf) | chromium/chromium | BSD-3-Clause (Chromium) |
@@ -21,7 +21,6 @@ Mitgelieferte Dateien liegen im Container unter `/opt/streamtest/testdaten` und 
 | [01_Video/HDR/HDR10/bear-1280x720-hevc-10bit-hdr10.mp4](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-1280x720-hevc-10bit-hdr10.mp4) | chromium/chromium | BSD-3-Clause (Chromium) |
 | [01_Video/HDR/HLG/hlg10-color-test.mp4](https://github.com/androidx/media/blob/c2ad13e8f34b72c4b4bf63bfa0af811e0f129e14/libraries/test_data/src/test/assets/media/mp4/hlg10-color-test.mp4) | androidx/media | Apache-2.0 |
 | [01_Video/HDR/HDR10plus/regular.hevc](https://github.com/quietvoid/hdr10plus_tool/blob/1fd993663e5a159db2db4f54014370c5f6ae6c7f/assets/hevc_tests/regular.hevc) | quietvoid/hdr10plus_tool | MIT |
-| [01_Video/HDR/Dolby_Vision/glass-blowing2-dolby-vision-profile-5-frag.mp4](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/glass-blowing2-dolby-vision-profile-5-frag.mp4) | chromium/chromium | BSD-3-Clause (Chromium) |
 | [01_Video/JPEG_XS/Blender_Sequence_FullHD_1920x1080_8b_422_00000.jxs](https://github.com/bbc/bmx/blob/278a9027580ea5f4a27d5d5040d5dc208c6ef538/test/jpegxs/Blender_Sequence_FullHD_1920x1080_8b_422_00000.jxs) | bbc/bmx | BSD-3-Clause (BBC) |
 | [02_Audio/AAC/bear-audio-lc-aac.aac](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-audio-lc-aac.aac) | chromium/chromium | BSD-3-Clause (Chromium) |
 | [02_Audio/AAC/bear-audio-implicit-he-aac-v2.aac](https://github.com/chromium/chromium/blob/dfd9bd496f07e7bc6a31294a0ac66dbd38355bad/media/test/data/bear-audio-implicit-he-aac-v2.aac) | chromium/chromium | BSD-3-Clause (Chromium) |
@@ -54,6 +53,7 @@ Mitgelieferte Dateien liegen im Container unter `/opt/streamtest/testdaten` und 
 
 Nicht mitgeliefert, weil die Lizenz das Weitergeben nicht klar erlaubt oder einschränkt. Diese Dateien kommen aus der eingebundenen Sammlung:
 
+* Dolby Vision Profil 5: 01_Video/HDR/Dolby_Vision/glass-blowing2-dolby-vision-profile-5-frag.mp4 (chromium/chromium, laut Chromium aus Dolbys Entwicklerbereich übernommen; bis 0.2.0 im Image)
 * Motion JPEG: 01_Video/Motion_JPEG/mjpeg_field_order.avi (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
 * MxPEG (Mobotix): 01_Video/Ueberwachung_MxPEG/m1.mxg (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
 * MPEG-1 Video: 01_Video/MPEG-1/full_pel.m1v (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
@@ -77,3 +77,5 @@ Nicht mitgeliefert, weil die Lizenz das Weitergeben nicht klar erlaubt oder eins
 * GSM: 02_Audio/GSM/sample-gsm-8000.mov (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
 * Matroska: 03_Container/Matroska/test1.mkv (Matroska-Org/matroska-test-files, siehe Repository)
 * MXF, XDCAM: 03_Container/MXF_IMF/Broadcast-MXF/omneon_8.3.0.0_xdcam_startc_footer.mxf (FFmpeg FATE-Suite, FFmpeg-Testarchiv, keine Einzellizenz angegeben)
+
+Lizenzstatus der ganzen Sammlung: `scripts/lizenzen.py` ordnet ihn je Quelle zu; Ergebnis in `Uebersicht.html` und `_Info/Nicht_frei_lizenziert.csv` der Sammlung.
