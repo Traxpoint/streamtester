@@ -1,73 +1,53 @@
 # StreamTest
 
-Testet den [StreamAnalyzer](https://github.com/Traxpoint/streamanalyzer) in zwei Stufen, mit Weboberfläche oder auf der Kommandozeile:
+Testet den [StreamAnalyzer](https://github.com/Traxpoint/streamanalyzer) mit echten Mediendateien, über eine Weboberfläche oder auf der Kommandozeile. Rust, GPL-3.0-or-later.
 
 * **Stufe 1, Schnelltest:** 70 Dateien, eine je Standard für Broadcast, ProAV, Überwachung und Streaming. Wird das Format erkannt, stürzt etwas ab oder hängt es?
 * **Stufe 2, Volltest:** 984 Dateien. Stimmen Auflösung, Bittiefe, Abtastrate, Kanäle und Variante (z. B. HDR10+, Dolby Atmos)? Übersteht er fehlerhafte Dateien?
 
- Rust, GPL-3.0-or-later, Aufbau nach AV Pilot.
-
 ![Ergebnis eines Volltests](docs/volltest.png)
 
-## Starten
+## Schnellstart
 
-Zuerst bauen (siehe [Bauen](#bauen)), dann:
+Voraussetzung: Docker auf linux/amd64 und ein gebautes Paket (siehe [Entwicklung](docs/entwicklung.md#bauen)).
 
 ```bash
 docker load -i dist/streamtest-0.2.1.app
-docker run -d --name streamtest -p 8080:8080 -v streamtest-data:/data \
-  -v "$PWD/AV-Testdateien:/testdaten:ro" streamtest:0.2.1
+docker run -d --name streamtest --restart unless-stopped \
+  --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --memory 512m --pids-limit 512 -p 127.0.0.1:8080:8080 \
+  -v streamtest-data:/data -v "$PWD/AV-Testdateien:/testdaten:ro" streamtest:0.2.1
 ```
 
-`https://localhost:8080` öffnen (selbstsigniertes Zertifikat), mit `admin` / `password` anmelden und ein eigenes Passwort setzen. Dann Stufe wählen und **Test starten**.
+1. `https://localhost:8080` öffnen. Der Browser warnt, weil das Zertifikat selbstsigniert ist.
+2. Mit `admin` / `password` anmelden und sofort ein eigenes Passwort setzen (wird erzwungen).
+3. Stufe wählen und **Test starten**.
 
-46 Testdateien des Schnelltests sind im Image enthalten. Alle anderen (z. B. ProRes, DNxHD, JPEG 2000, MPEG-H, die ISO-Konformitätsdateien) dürfen nicht ohne Weiteres weitergegeben werden und kommen aus der eingebundenen Sammlung; ohne sie werden diese Fälle übersprungen. Der Container läuft als Benutzer 10001 und braucht Leserecht. Werden Fälle trotz Einbindung übersprungen oder als nicht lesbar gemeldet: `chmod -R a+rX AV-Testdateien`.
+Die App ist so nur auf dem eigenen Rechner erreichbar. Vor der Freigabe im Netz: [Checkliste](SECURITY.md#checkliste-für-den-betrieb).
 
-## Ergebnisse
+Ohne die Sammlung (`-v … /testdaten` weglassen) laufen die 46 mitgelieferten Dateien des Schnelltests; der Rest wird übersprungen.
 
-| Ergebnis | Bedeutung |
+## Dokumentation
+
+| Dokument | Inhalt |
 |---|---|
-| Bestanden | Codec wie erwartet erkannt |
-| Abweichung | Datei gelesen, aber Codec unbekannt oder ein anderer |
-| Unvollständig | alles Gemeldete stimmt, aber verlangte Angaben (z. B. Bittiefe, HDR-Art) fehlen |
-| Nicht erkannt | StreamAnalyzer meldet einen Fehler |
-| Absturz | Prozess durch Signal oder Rust-Panic beendet |
-| Zeitüberschreitung | keine Antwort innerhalb von `TEST_TIMEOUT` (30 s) |
-| Übersprungen | Testdatei nicht vorhanden |
-| Test ungültig | Testdatei nicht lesbar oder verändert (SHA-256), oder StreamAnalyzer nicht startbar |
+| [Bedienung](docs/bedienung.md) | Oberfläche, Ergebnisse, CSV, Kommandozeile |
+| [Betrieb](docs/betrieb.md) | Einstellungen, Update, Sicherung, Passwort zurücksetzen, Reverse Proxy, Align Controller, Fehlersuche |
+| [Sicherheit](SECURITY.md) | Lücken melden, Schutzmaßnahmen, bekannte Grenzen, Checkliste |
+| [API](docs/api.md) | HTTP-Schnittstelle mit Beispielen |
+| [Architektur](docs/architektur.md) | Aufbau, Ablauf eines Tests, Bewertung, gespeicherte Daten |
+| [Testdaten](docs/testdaten.md) | Sammlung, Lizenzstatus, Sollwerte, neue Testfälle |
+| [Entwicklung](docs/entwicklung.md) | Bauen, prüfen, CI, Release |
+| [Befunde](docs/befunde.md) | Ergebnisse für StreamAnalyzer 0.2.3 |
 
-Stufe 1 prüft nur den Codec. „Bestanden“ heißt bei Dolby Atmos oder HDR10+ dort nur, dass der Grundcodec stimmt; die Variante prüft Stufe 2. Bildqualität und vollständige Dekodierung prüft keine der Stufen.
+Außerdem: [Änderungen](CHANGELOG.md), [Lizenzen der Testdaten](LIZENZEN-TESTDATEN.md), [offene Sollwerte](docs/sollwerte-offen.md), [Regeln für KI-Agenten](AGENTS.md).
 
-### Stufe 2
+## Grenzen
 
-* **Sollwerte** stammen aus FFmpeg 9.1 und MediaInfo. Widersprechen sie sich, wird der Wert nicht geprüft; die Liste steht in [docs/sollwerte-offen.md](docs/sollwerte-offen.md). Bei 274 Dateien ist mindestens ein Wert nur durch FFmpeg belegt. Dort sind gemeinsame Fehler von FFmpeg und StreamAnalyzer nicht erkennbar.
-* **Robustheit:** 171 fehlerhafte, verschlüsselte oder seltene Dateien laufen durch `probe` und `analyze`. Eine saubere Fehlermeldung gilt als bestanden.
-* **Bittiefe** kommt aus dem Feld `bit_depth`, sonst aus der WebCodecs-Kennung. **Varianten** kommen aus `variant` oder `hdr`. Meldet der StreamAnalyzer diese Felder künftig, werden sie ohne Änderung hier geprüft.
-* Netzwerkmitschnitte (PCAP), Untertitel und kopflose G.7xx-Rohdaten der Sammlung sind nicht enthalten.
+* Geprüft wird, was der StreamAnalyzer über eine Datei meldet. Bildqualität und vollständige Dekodierung prüft keine der Stufen.
+* Live-Quellen, Netzwerkmitschnitte (PCAP) und Untertitel sind nicht enthalten.
+* Auf einem echten NETGEAR Align Controller ist StreamTest noch nicht getestet.
 
+## Lizenz
 
-Ohne Oberfläche, z. B. in der CI (Exit 1 bei Absturz oder Zeitüberschreitung, mit `--strict` bei jeder Abweichung):
-
-```bash
-docker run --rm -v "$PWD/AV-Testdateien:/testdaten:ro" streamtest:0.2.1 run --stufe 2
-```
-
-## NETGEAR Align Controller
-
-Das Image erfüllt die technischen Vorgaben: linux/amd64, Benutzer 10001 ohne Zusatzrechte, schreibgeschütztes Dateisystem (nur `/data`), `/health`, Oberfläche unter `/apps/<name>/`, `align-app.json` mit dem letzten Ergebnis. Mit gesetzter `APP_ID` ist HTTPS in der App aus, das übernimmt der Controller. Angaben für die Einreichung: `app.json`.
-
-Der Controller installiert Apps nur über den **NETGEAR Align AppHub**; die `.app`-Datei ist für Docker-Hosts. Es laufen keine Live-Quellen über den Controller, geöffnet werden nur die Dateien aus dem Testkatalog.
-
-## Bauen
-
-Voraussetzung: Docker mit BuildKit; für die Tests Rust ab 1.85.
-
-```bash
-git clone https://github.com/Traxpoint/streamanalyzer ../streamanalyzer
-STREAMANALYZER=../streamanalyzer ./build-app.sh   # baut den Prüfling mit, Ergebnis in dist/
-cargo test && cargo clippy --all-targets -- -D warnings
-```
-
-Eine neue StreamAnalyzer-Version testen: Ordner angeben und neu bauen. Einstellungen: `app.json`. Lizenzen der Testdaten: `LIZENZEN-TESTDATEN.md`. FFmpeg wird im Image unverändert aus dem [Quelltext](https://github.com/FFmpeg/FFmpeg/tree/n9.1) gebaut (LGPL-2.1+).
-
-Sollwerte neu erzeugen: `scripts/sollwerte.py <AV-Testdateien> [ffprobe]` (braucht `mediainfo`).
+StreamTest steht unter [GPL-3.0-or-later](LICENSE). Das Image enthält FFmpeg 9.1 (LGPL-2.1+, unverändert aus dem [Quelltext](https://github.com/FFmpeg/FFmpeg/tree/n9.1) gebaut) und dav1d. Für Testdateien gelten eigene Lizenzen, siehe [Testdaten](docs/testdaten.md#lizenzstatus).

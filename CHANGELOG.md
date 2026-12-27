@@ -1,5 +1,10 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Dokumentation vollständig: Bedienung, Betrieb, API, Architektur, Testdaten, Entwicklung, Befunde; Sicherheit mit bekannten Grenzen und Checkliste.
+- Der Schnellstart bindet nur an `127.0.0.1` und startet den Container mit eingeschränkten Rechten.
+
 ## 0.2.1 – 2026-12-26
 
 - Testdateien ohne freie Lizenz sind in Oberfläche und CSV mit ⚠ bzw. Lizenzstatus markiert.
