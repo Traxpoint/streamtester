@@ -12,11 +12,11 @@ Testet den [StreamAnalyzer](https://github.com/Traxpoint/streamanalyzer) mit ech
 Voraussetzung: Docker auf linux/amd64 und ein gebautes Paket (siehe [Entwicklung](docs/entwicklung.md#bauen)).
 
 ```bash
-docker load -i dist/streamtest-0.2.1.app
+docker load -i dist/streamtest-0.2.2.app
 docker run -d --name streamtest --restart unless-stopped \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
   --memory 512m --pids-limit 512 -p 127.0.0.1:8080:8080 \
-  -v streamtest-data:/data -v "$PWD/AV-Testdateien:/testdaten:ro" streamtest:0.2.1
+  -v streamtest-data:/data -v "$PWD/AV-Testdateien:/testdaten:ro" streamtest:0.2.2
 ```
 
 1. `https://localhost:8080` öffnen. Der Browser warnt, weil das Zertifikat selbstsigniert ist.

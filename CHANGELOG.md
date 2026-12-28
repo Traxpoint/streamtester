@@ -1,7 +1,8 @@
 # Changelog
 
-## Unveröffentlicht
+## 0.2.2 – 2026-12-28
 
+- Prüfling im Image ist StreamAnalyzer 0.3.5 (bisher 0.2.3): 980 statt 816 von 984 Dateien des Volltests bestehen.
 - Sollwert berichtigt: v410 hat 10 Bit, nicht 8 (gepackte Pixelformate in `scripts/sollwerte.py`).
 - Dokumentation vollständig: Bedienung, Betrieb, API, Architektur, Testdaten, Entwicklung, Befunde; Sicherheit mit bekannten Grenzen und Checkliste.
 - Der Schnellstart bindet nur an `127.0.0.1` und startet den Container mit eingeschränkten Rechten.

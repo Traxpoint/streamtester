@@ -38,7 +38,7 @@ docker run -d --name streamtest --restart unless-stopped \
   --memory 512m --pids-limit 512 -p 8080:8080 \
   -v streamtest-data:/data -v "$PWD/AV-Testdateien:/testdaten:ro" \
   -v /pfad/zu/zertifikaten:/zertifikate:ro \
-  -e TLS_CERT=/zertifikate/server.crt -e TLS_KEY=/zertifikate/server.key streamtest:0.2.1
+  -e TLS_CERT=/zertifikate/server.crt -e TLS_KEY=/zertifikate/server.key streamtest:0.2.2
 ```
 
 ### Reverse Proxy

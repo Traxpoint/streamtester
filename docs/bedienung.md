@@ -34,7 +34,7 @@ Stufe 1 prüft nur den Codec. „Bestanden“ heißt bei Dolby Atmos oder HDR10+
 Für CI oder schnelle Prüfungen ohne Oberfläche und Anmeldung:
 
 ```bash
-docker run --rm -v "$PWD/AV-Testdateien:/testdaten:ro" streamtest:0.2.1 run --stufe 2
+docker run --rm -v "$PWD/AV-Testdateien:/testdaten:ro" streamtest:0.2.2 run --stufe 2
 ```
 
 | Option | Wirkung |

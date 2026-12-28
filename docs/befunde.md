@@ -7,17 +7,17 @@
 | Version | Stufe 1 | Stufe 2 | Abweichung | Unvollständig |
 |---|---|---|---|---|
 | 0.2.3 und 0.3.4 | 70 von 70 | 816 von 984 | 51 | 117 |
-| Branch `claude/formaterkennung` | 70 von 70 | 980 von 984 | 2 | 2 |
+| 0.3.5 | 70 von 70 | 980 von 984 | 2 | 2 |
 
-Keine Abstürze oder Zeitüberschreitungen. Offen bleiben auf dem Branch:
+Keine Abstürze oder Zeitüberschreitungen. In 0.3.5 noch offen:
 
 * 2 JPEG-2000-Dateien in MXF: Dolby Vision wird als HDR10 gemeldet, FFmpeg liest die Angabe dort nicht aus.
 * 1 HEVC-Datei: HLG steht nur in den Bilddaten, nicht in den Farbangaben.
 * 1 DTS-HD-Datei in TS: Codec stimmt, aber Abtastrate, Kanäle und Variante fehlen.
 
-Beim Test in Chrome zusätzlich gefunden und auf dem Branch behoben: AV1 aus MP4 blieb schwarz. Die falschen VP9-Kennungen störten Chrome dagegen nicht.
+Beim Test in Chrome zusätzlich gefunden und in 0.3.5 behoben: AV1 aus MP4 blieb schwarz. Die falschen VP9-Kennungen störten Chrome dagegen nicht.
 
-Mit dem älteren FFmpeg 6.1 (Ubuntu 24.04) erreicht der Branch 66 von 70 und 880 von 984.
+Mit dem älteren FFmpeg 6.1 (Ubuntu 24.04) erreicht 0.3.5 nur 66 von 70 und 880 von 984.
 
 ## Ausgangslage: 0.2.3
 
