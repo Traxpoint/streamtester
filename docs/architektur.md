@@ -37,14 +37,14 @@ flowchart LR
 
 ## Erwartete Ausgabe des Prüflings
 
-`streams[]` mit `kind`, `codec`, `width`, `height`, `sample_rate`, `channels` und `webcodec`. Optional und bisher vom StreamAnalyzer nicht geliefert:
+`streams[]` mit `kind`, `codec`, `width`, `height`, `sample_rate`, `channels` und `webcodec`. Optional, vom StreamAnalyzer bis 0.3.4 nicht geliefert:
 
 | Feld | Beispiel | Ersatz, wenn es fehlt |
 |---|---|---|
 | `bit_depth` | `10` | WebCodecs-Kennung, soweit eindeutig |
 | `variant` oder `hdr` | `"HDR10+"`, `"Dolby Atmos"` | bei AAC die WebCodecs-Kennung |
 
-Meldet der StreamAnalyzer diese Felder künftig, prüft StreamTest sie ohne Änderung.
+StreamTest prüft diese Felder, sobald sie vorhanden sind.
 
 ## Entscheidungen
 

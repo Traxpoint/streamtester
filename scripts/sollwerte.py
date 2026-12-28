@@ -40,7 +40,12 @@ def depth(pix):
         return None
     if re.match(r"(rgb|bgr)(48|a64)", pix):
         return 16
-    m = re.search(r"(?:p|gray|gbrp|gbrap|xyz|x2rgb|p0)(9|10|12|14|16)(?:le|be)$", pix)
+    # gepackte und halbgepackte 10/12/16-Bit-Formate: v30x, xv36, x2rgb10, y210, p210, p416 …
+    if m := re.match(r"(?:xv|v)(30|36|48)", pix):
+        return int(m[1]) // 3
+    if m := re.match(r"[py][0-4](10|12|16)(?:le|be)$", pix):
+        return int(m[1])
+    m = re.search(r"(?:p|gray|gbrp|gbrap|xyz|x2rgb|x2bgr)(9|10|12|14|16)(?:le|be)$", pix)
     return int(m[1]) if m else 8
 
 

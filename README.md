@@ -38,7 +38,7 @@ Ohne die Sammlung (`-v … /testdaten` weglassen) laufen die 46 mitgelieferten D
 | [Architektur](docs/architektur.md) | Aufbau, Ablauf eines Tests, Bewertung, gespeicherte Daten |
 | [Testdaten](docs/testdaten.md) | Sammlung, Lizenzstatus, Sollwerte, neue Testfälle |
 | [Entwicklung](docs/entwicklung.md) | Bauen, prüfen, CI, Release |
-| [Befunde](docs/befunde.md) | Ergebnisse für StreamAnalyzer 0.2.3 |
+| [Befunde](docs/befunde.md) | gefundene Fehler im StreamAnalyzer und Stand der Korrekturen |
 
 Außerdem: [Änderungen](CHANGELOG.md), [Lizenzen der Testdaten](LIZENZEN-TESTDATEN.md), [offene Sollwerte](docs/sollwerte-offen.md), [Regeln für KI-Agenten](AGENTS.md).
 
