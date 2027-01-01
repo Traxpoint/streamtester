@@ -51,8 +51,10 @@ StreamTest öffnet Mediendateien, von denen ein Teil absichtlich fehlerhaft ist,
 - [ ] `/data` und Sicherungen davon vertraulich behandeln (Passwort-Hash, TLS-Schlüssel).
 - [ ] Prüfsumme des Pakets vor dem Laden vergleichen: `cd dist && sha256sum -c SHA256SUMS`.
 
-## Vor einer Veröffentlichung des Repositorys
+## Öffentliches Repository
 
-* Der Git-Verlauf (0.1.0 und 0.2.0) enthält zwei Testdateien mit ungeklärter Lizenz. Verlauf vorher bereinigen, siehe [Testdaten](docs/testdaten.md#lizenzstatus).
-* Als vertraulich gekennzeichnete Herstellerunterlagen gehören nicht ins Repository, auch nicht in Auszügen. Vor der Veröffentlichung die Angaben zum Align Controller mit den Vorgaben von NETGEAR abgleichen.
-* Danach unter „Settings → Code security“ die private Meldung von Sicherheitslücken und Secret Scanning einschalten.
+Alles hier ist für jeden sichtbar, auch der Git-Verlauf, Issues und Protokolle der GitHub-Actions.
+
+* Keine Passwörter, Schlüssel, Kundendaten oder internen Adressen hochladen.
+* Als vertraulich gekennzeichnete Herstellerunterlagen gehören nicht ins Repository, auch nicht in Auszügen.
+* Mediendateien nur mit Lizenzstatus „frei“ aufnehmen, siehe [Testdaten](docs/testdaten.md#lizenzstatus). Einmal Hochgeladenes bleibt im Verlauf.

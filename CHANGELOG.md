@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Umzug in das Repository https://github.com/Traxpoint/streamtester. Der Git-Verlauf wurde dabei um zwei Testdateien mit ungeklärter Lizenz bereinigt.
+
 ## 0.2.2 – 2026-12-28
 
 - Prüfling im Image ist StreamAnalyzer 0.3.5 (bisher 0.2.3): 980 statt 816 von 984 Dateien des Volltests bestehen.

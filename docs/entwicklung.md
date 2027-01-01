@@ -7,6 +7,7 @@
 Voraussetzung: Docker mit BuildKit, für die Tests Rust ab 1.85.
 
 ```bash
+git clone https://github.com/Traxpoint/streamtester && cd streamtester
 git clone https://github.com/Traxpoint/streamanalyzer ../streamanalyzer
 STREAMANALYZER=../streamanalyzer ./build-app.sh
 ```
@@ -46,7 +47,7 @@ Startet ein Ablauf gar nicht erst, liegt es oft am Ausgabenlimit unter „Billin
 3. Committen, pushen, auf grüne Abläufe warten.
 4. Release mit dem Tag `v<version>` anlegen; Tag und `Cargo.toml` müssen übereinstimmen.
 
-GHCR-Pakete und Releases sind so sichtbar wie dort eingestellt. Vor dem Veröffentlichen: [Hinweise](../SECURITY.md#vor-einer-veröffentlichung-des-repositorys).
+GHCR-Pakete und Releases sind so sichtbar wie dort eingestellt. Vor dem Veröffentlichen: [Hinweise](../SECURITY.md#öffentliches-repository).
 
 ## Regeln
 

@@ -23,7 +23,7 @@ Wer die Sammlung nicht hat, findet zu jedem Testfall `datei`, `url` und `sha256`
 | ⚠ eingeschränkt | 162 | nur im Rahmen der Lizenz, z. B. nicht kommerziell oder nur für Tests der jeweiligen Norm |
 | ⚠ ungeklärt | 335 | nur intern zum Testen, vor Weitergabe Rechte klären |
 
-Zugeordnet wird überwiegend je Quelle, nicht je Einzeldatei. Das ist keine Rechtsberatung. Im Image und im Repository liegen nur Dateien mit Status „frei“: [Liste mit Quellen](../LIZENZEN-TESTDATEN.md). Bis 0.2.0 waren auch ein VP8-Testvektor und ein Dolby-Vision-Ausschnitt mit ungeklärter Lizenz enthalten; sie stehen noch im Git-Verlauf.
+Zugeordnet wird überwiegend je Quelle, nicht je Einzeldatei. Das ist keine Rechtsberatung. Im Image und im Repository liegen nur Dateien mit Status „frei“: [Liste mit Quellen](../LIZENZEN-TESTDATEN.md).
 
 ## Sollwerte der Stufe 2
 
