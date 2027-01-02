@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Gebaut und geprüft mit dem aktuellen Rust-Release (1.101.0, bisher 1.97).
 - Umzug in das Repository https://github.com/Traxpoint/streamtester. Der Git-Verlauf wurde dabei um zwei Testdateien mit ungeklärter Lizenz bereinigt.
 
 ## 0.2.2 – 2026-12-28

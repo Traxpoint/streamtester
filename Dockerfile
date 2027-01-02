@@ -5,12 +5,18 @@
 #   docker build --build-context streamanalyzer=../streamanalyzer -t streamtest .
 # oder einfach ./build-app.sh
 # ---------------------------------------------------------------------------
+# Aktuelles Rust-Release aus dem offiziellen Image (Ubuntu liefert ältere); Dependabot schlägt neue vor
+FROM rust:1.101.0-slim-bookworm AS rust
+
 FROM ubuntu:24.04 AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates git make nasm zlib1g-dev libdav1d-dev \
-      cargo-1.97 rustc-1.97 gcc pkg-config clang \
+      gcc pkg-config clang \
     && rm -rf /var/lib/apt/lists/*
-ENV PATH=/usr/lib/rust-1.97/bin:$PATH
+COPY --from=rust /usr/local/rustup /usr/local/rustup
+COPY --from=rust /usr/local/cargo /usr/local/cargo
+ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:$PATH
+RUN rustc --version && cargo --version
 
 # Aktuelles FFmpeg-Release aus dem Quelltext (Ubuntu liefert 6.1). Beim Anheben Tag und Commit ändern.
 ARG FFMPEG_VERSION=9.1

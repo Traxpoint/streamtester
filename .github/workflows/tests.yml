@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # feste Version wie im Dockerfile; bewusst anheben
-      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2

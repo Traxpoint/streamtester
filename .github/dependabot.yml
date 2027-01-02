@@ -8,3 +8,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # Rust-Image im Dockerfile. Ubuntu bleibt bei 24.04, bis der Wechsel geprüft ist
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: ubuntu

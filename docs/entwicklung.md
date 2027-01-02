@@ -14,6 +14,8 @@ STREAMANALYZER=../streamanalyzer ./build-app.sh
 
 Das baut FFmpeg, den StreamAnalyzer und StreamTest. Ergebnis: `dist/streamtest-<version>.app` und `dist/SHA256SUMS`. Eine andere StreamAnalyzer-Version testen: ihren Ordner in `STREAMANALYZER` angeben und neu bauen.
 
+**Rust:** Das Image baut mit der Version aus `FROM rust:…` im `Dockerfile`; neue Versionen schlägt Dependabot vor. Die Prüfungen auf GitHub nutzen immer das aktuelle Release.
+
 **FFmpeg anheben:** `FFMPEG_VERSION` (beide Stellen) und `FFMPEG_COMMIT` im `Dockerfile` ändern, dann die [Sollwerte](testdaten.md#neuer-testfall) neu erzeugen. Stimmt der Commit nicht, bricht der Bau ab.
 
 ## Prüfen
