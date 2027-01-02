@@ -21,7 +21,7 @@ jobs:
     name: Format, Clippy, Unit-Tests
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # feste Version wie im Dockerfile; bewusst anheben
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
@@ -39,7 +39,7 @@ jobs:
       run:
         shell: bash # mit pipefail
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # eigener Klon: actions/checkout kann keine SHA-256-Repositorys auschecken
       - name: StreamAnalyzer holen (Prüfling)
         run: git clone --depth 1 https://github.com/Traxpoint/streamanalyzer ../streamanalyzer
