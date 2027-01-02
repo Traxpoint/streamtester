@@ -19,6 +19,8 @@ jobs:
       - name: Version prüfen
         run: test "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" = "$GITHUB_REF_NAME"
       - run: ./build-app.sh
+      - name: Probestart als Docker-Container und wie auf dem Align Controller
+        run: scripts/probestart.sh streamtest:latest
       - uses: docker/login-action@v4
         with:
           registry: ghcr.io
@@ -27,10 +29,21 @@ jobs:
       - name: Hochladen
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/streamtest"
-          for t in "${GITHUB_REF_NAME#v}" latest; do
+          version=${GITHUB_REF_NAME#v}
+          tags=("$version")
+          [ "$PRERELEASE" = true ] || tags+=(latest)
+          for t in "${tags[@]}"; do
             docker tag streamtest:latest "$image:$t"
             docker push "$image:$t"
           done
-          gh release upload "$GITHUB_REF_NAME" dist/*.app dist/SHA256SUMS --clobber
+          # Der Align AppHub braucht Referenz und Digest des einzelnen amd64-Images (kein Index)
+          ref=$(docker image inspect "$image:$version" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep "^$image@" | head -1)
+          digest=${ref#*@}
+          echo "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$'
+          docker buildx imagetools inspect --raw "$image@$digest" | jq -e '.mediaType | test("image.manifest.v1|distribution.manifest.v2")'
+          printf 'image=%s:%s\ndigest=%s\nreference=%s:%s@%s\narchitecture=linux/amd64\n' \
+            "$image" "$version" "$digest" "$image" "$version" "$digest" | tee "dist/streamtest-$version-image.txt"
+          gh release upload "$GITHUB_REF_NAME" dist/*.app dist/SHA256SUMS "dist/streamtest-$version-image.txt" --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ github.event.release.prerelease }}

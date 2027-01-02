@@ -5,10 +5,11 @@
 #   docker build --build-context streamanalyzer=../streamanalyzer -t streamtest .
 # oder einfach ./build-app.sh
 # ---------------------------------------------------------------------------
-# Aktuelles Rust-Release aus dem offiziellen Image (Ubuntu liefert ältere); Dependabot schlägt neue vor
-FROM rust:1.101.0-slim-bookworm AS rust
+# Immer linux/amd64 (Vorgabe für Align-Apps). Basis-Images wie bei AV Pilot per Prüfsumme festgelegt,
+# Dependabot schlägt neue vor. Rust: aktuelles Release aus dem offiziellen Image.
+FROM --platform=linux/amd64 rust:1.101.0-slim-bookworm@sha256:caa025454039d15b7ee1b7b546feda744fd691614fb9a9299c92b33459e0d7de AS rust
 
-FROM ubuntu:24.04 AS build
+FROM --platform=linux/amd64 ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates git make nasm zlib1g-dev libdav1d-dev \
       gcc pkg-config clang \

@@ -48,13 +48,5 @@ jobs:
         run: |
           docker run --rm streamtest:ci run
           docker run --rm streamtest:ci run --stufe 2 | grep -v ^uebersprungen
-      - name: Probestart wie auf dem Align Controller
-        run: |
-          docker run -d --name st --read-only --cap-drop ALL --security-opt no-new-privileges \
-            --memory 512m --tmpfs /data:uid=10001 -e APP_ID=1 -e APP_NAME=streamtest -p 8080:8080 streamtest:ci
-          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/health && break; sleep 1; done
-          curl -sf http://127.0.0.1:8080/apps/streamtest/ | grep -q StreamTest
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/tests)" = 401
-          docker exec st /usr/bin/streamtest healthcheck
-          docker stop st
-          test "$(docker inspect -f '{{.State.ExitCode}}' st)" = 0
+      - name: Probestart als Docker-Container und wie auf dem Align Controller
+        run: scripts/probestart.sh streamtest:ci

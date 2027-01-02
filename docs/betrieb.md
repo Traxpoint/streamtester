@@ -38,7 +38,7 @@ docker run -d --name streamtest --restart unless-stopped \
   --memory 512m --pids-limit 512 -p 8080:8080 \
   -v streamtest-data:/data -v "$PWD/AV-Testdateien:/testdaten:ro" \
   -v /pfad/zu/zertifikaten:/zertifikate:ro \
-  -e TLS_CERT=/zertifikate/server.crt -e TLS_KEY=/zertifikate/server.key streamtest:0.2.2
+  -e TLS_CERT=/zertifikate/server.crt -e TLS_KEY=/zertifikate/server.key streamtest:0.2.3
 ```
 
 ### Reverse Proxy
@@ -49,7 +49,7 @@ Der Proxy übernimmt HTTPS, StreamTest läuft mit `TLS_MODE=off` und ist nur fü
 
 Das Image ist für den Betrieb als App vorbereitet (`app.json`): linux/amd64, ohne Root-Rechte, schreibgeschütztes Dateisystem, Statusprüfung `/health`, Betrieb unter einem Unterpfad. Als App ist HTTPS in StreamTest aus, das übernimmt der Controller.
 
-Installiert wird nur über den **NETGEAR Align AppHub**. Die `.app`-Datei aus `dist/` ist für Docker-Hosts. Über den Controller laufen keine Live-Quellen. Auf einem echten Gerät ist die App noch nicht getestet.
+Installiert wird nur über den **NETGEAR Align AppHub**. Er braucht das Image aus der Registry; Referenz und Digest stehen am Release in `streamtest-<version>-image.txt`. Die `.app`-Datei aus `dist/` ist für Docker-Hosts. Über den Controller laufen keine Live-Quellen. Auf einem echten Gerät ist die App noch nicht getestet.
 
 ## Update
 

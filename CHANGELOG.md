@@ -1,8 +1,10 @@
 # Changelog
 
-## Unveröffentlicht
+## 0.2.3 – 2027-01-02
 
-- Gebaut und geprüft mit dem aktuellen Rust-Release (1.101.0, bisher 1.97).
+- Gebaut und geprüft mit dem aktuellen Rust-Release (1.101.0, bisher 1.97), Basis-Images wie bei AV Pilot per Prüfsumme festgelegt.
+- Jedes Image wird vor der Veröffentlichung in beiden Betriebsarten gestartet (`scripts/probestart.sh`): als Docker-Container und wie auf dem Align Controller.
+- Releases enthalten Referenz und Digest des Images für den Align AppHub.
 - Umzug in das Repository https://github.com/Traxpoint/streamtester. Der Git-Verlauf wurde dabei um zwei Testdateien mit ungeklärter Lizenz bereinigt.
 
 ## 0.2.2 – 2026-12-28

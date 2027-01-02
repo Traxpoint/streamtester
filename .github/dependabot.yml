@@ -8,10 +8,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  # Rust-Image im Dockerfile. Ubuntu bleibt bei 24.04, bis der Wechsel geprüft ist
+  # Basis-Images im Dockerfile. Ubuntu bleibt bei 24.04 (neue Prüfsummen ja), bis ein Wechsel geprüft ist
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
     ignore:
       - dependency-name: ubuntu
+        update-types: [version-update:semver-major, version-update:semver-minor]

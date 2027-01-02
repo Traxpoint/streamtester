@@ -26,7 +26,7 @@ StreamTest öffnet Mediendateien, von denen ein Teil absichtlich fehlerhaft ist,
 | CSV | Schutz vor Formeln in Tabellenprogrammen |
 | Dateien in `/data` | atomar geschrieben, Rechte `0600` |
 | Container | Benutzer 10001, keine Shell, kein Paketmanager; läuft mit schreibgeschütztem Dateisystem und ohne Linux-Capabilities |
-| Lieferkette | `Cargo.lock` verbindlich, FFmpeg auf einen Commit festgelegt, `cargo audit` bei jedem Push und wöchentlich, Dependabot |
+| Lieferkette | `Cargo.lock` verbindlich, FFmpeg auf einen Commit und die Basis-Images auf Prüfsummen festgelegt, `cargo audit` bei jedem Push und wöchentlich, Dependabot |
 
 ## Bekannte Grenzen
 

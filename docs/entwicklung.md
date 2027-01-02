@@ -14,7 +14,13 @@ STREAMANALYZER=../streamanalyzer ./build-app.sh
 
 Das baut FFmpeg, den StreamAnalyzer und StreamTest. Ergebnis: `dist/streamtest-<version>.app` und `dist/SHA256SUMS`. Eine andere StreamAnalyzer-Version testen: ihren Ordner in `STREAMANALYZER` angeben und neu bauen.
 
-**Rust:** Das Image baut mit der Version aus `FROM rust:…` im `Dockerfile`; neue Versionen schlägt Dependabot vor. Die Prüfungen auf GitHub nutzen immer das aktuelle Release.
+Danach in beiden Betriebsarten prüfen, als Docker-Container und wie auf dem Align Controller:
+
+```bash
+scripts/probestart.sh streamtest:latest
+```
+
+**Rust:** Das Image baut mit der Version aus `FROM rust:…` im `Dockerfile`, per Prüfsumme festgelegt; neue Versionen schlägt Dependabot vor. Die Prüfungen auf GitHub nutzen immer das aktuelle Release. Auf dem Rechner selbst muss zum Bauen kein Rust installiert sein.
 
 **FFmpeg anheben:** `FFMPEG_VERSION` (beide Stellen) und `FFMPEG_COMMIT` im `Dockerfile` ändern, dann die [Sollwerte](testdaten.md#neuer-testfall) neu erzeugen. Stimmt der Commit nicht, bricht der Bau ab.
 
@@ -28,6 +34,13 @@ cargo audit                                   # cargo install cargo-audit --lock
 docker run --rm streamtest:latest run         # mitgelieferte Dateien
 ```
 
+Ohne installiertes Rust, nur mit Docker:
+
+```bash
+docker run --rm -v "$PWD:/app" -w /app -e CARGO_TARGET_DIR=/tmp/target rust:1-slim-bookworm \
+  sh -c 'rustup component add clippy && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked'
+```
+
 Die Unit-Tests prüfen unter anderem Kataloge, Prüfsummen der mitgelieferten Dateien, Bewertung, Anmeldung, Herkunftsprüfung und Pfad-Präfixe.
 
 Ohne Container starten: `cargo run -- serve --analyzer ../streamanalyzer/target/release/stream-analyzer`. Vorsicht: Der Port ist dabei auf allen Netzadressen des Rechners offen.
@@ -38,7 +51,7 @@ Ohne Container starten: `cargo run -- serve --analyzer ../streamanalyzer/target/
 |---|---|---|
 | Tests | Push auf `main`, Pull Request, von Hand | Format, Clippy, Unit-Tests; Image bauen, beide Stufen, Probestart mit eingeschränkten Rechten |
 | Security | Push auf `main`, Pull Request, montags | `cargo audit` |
-| Container | veröffentlichtes Release | Image nach GHCR, `.app` und Prüfsumme ans Release |
+| Container | veröffentlichtes Release | Probestart in beiden Betriebsarten, Image nach GHCR; `.app`, Prüfsumme und `…-image.txt` (Referenz und Digest für den Align AppHub) ans Release |
 
 Startet ein Ablauf gar nicht erst, liegt es oft am Ausgabenlimit unter „Billing & plans“, nicht am Code.
 
